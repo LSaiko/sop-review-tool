@@ -404,24 +404,11 @@ def _create(client, **kwargs):
             time.sleep(delay)
 
 
-def call_claude(
-    sop_text: str, sop_type: str, device_class: str, model: str | None = None
-) -> tuple[Review, dict]:
-    """Review the SOP via a single forced tool call and validate it against schemas.Review.
-
-    A schema-invalid tool call is sent back once as an is_error tool_result; a second
-    invalid call raises ValueError.
-
-    Returns:
-        (review, meta) where meta has model, usage token counts (summed over attempts),
-        latency_s (wall clock) and attempts.
-    """
+def build_request(sop_text: str, sop_type: str, device_class: str, model: str | None = None) -> dict:
+    """messages.create kwargs for one review (shared by call_claude and eval/run_eval.py batches)."""
     cfg = load_config()
     model = model or cfg["default_model"]
     forced = cfg["models"].get(model, {}).get("forced_tool_choice", True)
-    # Credentials: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
-    client = anthropic.Anthropic()
-
     tool = {
         "name": TOOL_NAME,
         "description": "Record the 21 CFR 820 compliance review of the SOP.",
@@ -444,17 +431,33 @@ def call_claude(
         f"SOP TYPE: {sop_type.upper()}\n\n"
         f"--- SOP TEXT START ---\n{sop_text}\n--- SOP TEXT END ---"
     )}]
+    return {"model": model, "max_tokens": 16000, "system": system, "tools": [tool],
+            "tool_choice": tool_choice, "messages": messages}
 
+
+def call_claude(
+    sop_text: str, sop_type: str, device_class: str, model: str | None = None
+) -> tuple[Review, dict]:
+    """Review the SOP via a single forced tool call and validate it against schemas.Review.
+
+    A schema-invalid tool call is sent back once as an is_error tool_result; a second
+    invalid call raises ValueError.
+
+    Returns:
+        (review, meta) where meta has model, usage token counts (summed over attempts),
+        latency_s (wall clock) and attempts.
+    """
+    req = build_request(sop_text, sop_type, device_class, model)
+    # Credentials: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
+    client = anthropic.Anthropic()
+    model, messages = req["model"], req["messages"]
     usage = dict.fromkeys(
         ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"], 0
     )
     context = {"allowed_ids": checklist_ids(sop_type)}
     start = time.perf_counter()
     for attempt in (1, 2):
-        message = _create(
-            client, model=model, max_tokens=16000, system=system, tools=[tool],
-            tool_choice=tool_choice, messages=messages,
-        )
+        message = _create(client, **req)
         for k in usage:
             usage[k] += getattr(message.usage, k, 0) or 0
         block = next((b for b in message.content if b.type == "tool_use"), None)
