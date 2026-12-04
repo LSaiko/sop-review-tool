@@ -24,7 +24,7 @@ GOOD_REVIEW = {
     "findings": [
         {"id": "U01", "item": "Purpose Statement", "regulation": "21 CFR 820.40",
          "status": "PRESENT", "evidence": "1.0 PURPOSE", "recommendation": None},
-        {"id": "C01", "item": "Cleaning agents", "regulation": "21 CFR 820.70(e)",
+        {"id": "CL01", "item": "Cleaning agents", "regulation": "21 CFR 820.70(e)",
          "status": "INCOMPLETE", "evidence": "detergent", "recommendation": "Name the agent."},
     ],
 }
@@ -43,7 +43,13 @@ class FakeClient:
         r = self.responses.pop(0)
         if isinstance(r, Exception):
             raise r
-        return SimpleNamespace(content=[SimpleNamespace(text=r)])
+        usage = SimpleNamespace(input_tokens=100, output_tokens=50,
+                                cache_creation_input_tokens=0, cache_read_input_tokens=900)
+        if isinstance(r, str):
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text=r)], usage=usage)
+        block = SimpleNamespace(type="tool_use", id=f"tu{len(self.calls)}",
+                                name="record_sop_review", input=r)
+        return SimpleNamespace(content=[block], usage=usage)
 
 
 @pytest.fixture
@@ -68,23 +74,48 @@ def test_unknown_type_gets_universal_only():
     assert "[U01]" in txt and "[I01]" not in txt
 
 
-# --- response parsing ---------------------------------------------------------------------
+# --- schema ------------------------------------------------------------------------------
 
-def test_fenced_json_parses():
-    parsed = sr.parse_claude_response("```json\n" + json.dumps(GOOD_REVIEW) + "\n```")
-    assert parsed["overall_status"] == "NEEDS REVISION"
+from pydantic import ValidationError  # noqa: E402
+
+import schemas  # noqa: E402
+
+CLEANING_IDS = sr.checklist_ids("cleaning")
 
 
-@pytest.mark.parametrize("raw", [
-    "not json",
-    json.dumps({"overall_status": "X", "findings": []}),                 # missing keys
-    json.dumps({**GOOD_REVIEW, "findings": []}),                          # empty findings
-    json.dumps({**GOOD_REVIEW, "findings": [{"id": "U01", "status": "MAYBE"}]}),
-    json.dumps({**GOOD_REVIEW, "findings": [{"id": "U01"}]}),             # no status
+def _validate(data):
+    return schemas.Review.model_validate(data, context={"allowed_ids": CLEANING_IDS})
+
+
+def test_good_review_validates():
+    assert _validate(GOOD_REVIEW).findings[1].status == "INCOMPLETE"
+
+
+def _finding(**kw):
+    return {**GOOD_REVIEW["findings"][1], **kw}
+
+
+@pytest.mark.parametrize("data", [
+    {**GOOD_REVIEW, "findings": []},                                      # min 1 finding
+    {**GOOD_REVIEW, "overall_status": "FINE"},
+    {**GOOD_REVIEW, "findings": [_finding(status="MAYBE")]},
+    {**GOOD_REVIEW, "findings": [_finding(id="M01")]},                    # not a cleaning id
+    {**GOOD_REVIEW, "findings": [_finding(recommendation=None)]},         # INCOMPLETE needs one
+    {**GOOD_REVIEW, "findings": [_finding(recommendation="  ")]},
+    {**GOOD_REVIEW, "findings": [_finding(), _finding()]},                # duplicate id
+    {**GOOD_REVIEW, "extra": 1},
 ])
-def test_malformed_response_rejected(raw):
-    with pytest.raises(ValueError):
-        sr.parse_claude_response(raw)
+def test_invalid_review_rejected(data):
+    with pytest.raises(ValidationError):
+        _validate(data)
+
+
+def test_present_needs_no_recommendation():
+    assert _validate({**GOOD_REVIEW, "findings": [GOOD_REVIEW["findings"][0]]})
+
+
+def test_ids_unchecked_without_context():
+    assert schemas.Review.model_validate({**GOOD_REVIEW, "findings": [_finding(id="ZZ9")]})
 
 
 # --- SOP file reading ---------------------------------------------------------------------
@@ -148,12 +179,74 @@ def test_scorecard_empty_findings_no_zero_division():
 
 # --- Claude call (mocked) -----------------------------------------------------------------
 
-def test_call_claude_sends_sop_and_checklist(fake_claude):
-    client = fake_claude(json.dumps(GOOD_REVIEW))
-    raw = sr.call_claude("MY SOP TEXT", "cleaning", "II")
-    assert json.loads(raw) == GOOD_REVIEW
-    prompt = client.calls[0]["messages"][0]["content"]
-    assert "MY SOP TEXT" in prompt and "DEVICE CLASS: II" in prompt and "[U01]" in prompt
+def test_call_claude_forced_tool_call(fake_claude):
+    client = fake_claude(GOOD_REVIEW)
+    review, meta = sr.call_claude("MY SOP TEXT", "cleaning", "II")
+    assert review.model_dump() == GOOD_REVIEW
+    req = client.calls[0]
+    assert req["model"] == "claude-opus-4-8"
+    assert req["tool_choice"] == {"type": "tool", "name": "record_sop_review"}
+    assert req["tools"][0]["input_schema"] == schemas.Review.model_json_schema()
+    prompt = req["messages"][0]["content"]
+    assert "MY SOP TEXT" in prompt and "DEVICE CLASS: II" in prompt
+    assert meta["attempts"] == 1 and meta["latency_s"] >= 0
+
+
+def test_cache_control_on_static_system_prompt(fake_claude):
+    client = fake_claude(GOOD_REVIEW)
+    sr.call_claude("SOP", "cleaning", "II")
+    (block,) = client.calls[0]["system"]
+    assert block["cache_control"] == {"type": "ephemeral"}
+    assert "[U01]" in block["text"] and "[CL01]" in block["text"] and "SOP" not in block["text"].split("CHECKLIST")[1]
+
+
+def test_usage_captured(fake_claude):
+    fake_claude(GOOD_REVIEW)
+    _, meta = sr.call_claude("x", "cleaning", "II")
+    assert meta["usage"] == {"input_tokens": 100, "output_tokens": 50,
+                             "cache_creation_input_tokens": 0, "cache_read_input_tokens": 900}
+
+
+def test_invalid_then_valid_retries_with_error_tool_result(fake_claude):
+    bad = {**GOOD_REVIEW, "findings": [_finding(id="M01")]}
+    client = fake_claude(bad, GOOD_REVIEW)
+    review, meta = sr.call_claude("x", "cleaning", "II")
+    assert review.overall_status == "NEEDS REVISION"
+    assert meta["attempts"] == 2 and meta["usage"]["input_tokens"] == 200
+    msgs = client.calls[1]["messages"]
+    assert msgs[1]["role"] == "assistant"
+    (result,) = msgs[2]["content"]
+    assert result["type"] == "tool_result" and result["is_error"] is True
+    assert result["tool_use_id"] == "tu1" and "M01" in result["content"]
+
+
+def test_double_invalid_raises(fake_claude):
+    bad = {**GOOD_REVIEW, "findings": []}
+    client = fake_claude(bad, bad)
+    with pytest.raises(ValueError, match="failed schema validation twice"):
+        sr.call_claude("x", "cleaning", "II")
+    assert len(client.calls) == 2
+
+
+def test_no_tool_call_is_retried_as_text(fake_claude):
+    client = fake_claude("TEXT: I refuse to use tools", GOOD_REVIEW)
+    sr.call_claude("x", "cleaning", "II")
+    assert "record_sop_review" in client.calls[1]["messages"][2]["content"]
+
+
+def test_model_without_forced_tool_choice_uses_auto_strict(fake_claude):
+    client = fake_claude(GOOD_REVIEW)
+    _, meta = sr.call_claude("x", "cleaning", "II", model="claude-opus-5-5")
+    req = client.calls[0]
+    assert meta["model"] == "claude-opus-5-5"
+    assert req["tool_choice"] == {"type": "auto"} and req["tools"][0]["strict"] is True
+
+
+def test_config_prices_present_for_every_model():
+    cfg = sr.load_config()
+    assert cfg["default_model"] in cfg["models"]
+    for m in cfg["models"].values():
+        assert set(m["price"]) == {"input", "output", "cache_write_5m", "cache_read"}
 
 
 def _api_error():
@@ -161,8 +254,8 @@ def _api_error():
 
 
 def test_call_claude_retries_then_succeeds(fake_claude):
-    client = fake_claude(_api_error(), json.dumps(GOOD_REVIEW))
-    assert json.loads(sr.call_claude("x", "cleaning", "II")) == GOOD_REVIEW
+    client = fake_claude(_api_error(), GOOD_REVIEW)
+    assert sr.call_claude("x", "cleaning", "II")[0].model_dump() == GOOD_REVIEW
     assert len(client.calls) == 2
 
 
@@ -189,17 +282,25 @@ def test_main_without_api_key_exits(monkeypatch):
 
 def test_main_end_to_end(monkeypatch, tmp_path, fake_claude):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
-    fake_claude(json.dumps(GOOD_REVIEW))
+    fake_claude(GOOD_REVIEW)
     pdf, js = tmp_path / "r.pdf", tmp_path / "r.json"
     _run_main(monkeypatch, "--file", str(ROOT / "sample_sop.txt"), "--sop-type", "cleaning",
-              "--device-class", "II", "--output", str(pdf), "--json-output", str(js))
+              "--device-class", "II", "--output", str(pdf), "--json-output", str(js),
+              "--model", "claude-sonnet-4-6")
     assert pdf.stat().st_size > 0
     assert json.loads(js.read_text(encoding="utf-8")) == GOOD_REVIEW
 
 
+def test_main_api_failure_exits(monkeypatch, tmp_path, fake_claude):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
+    fake_claude(_api_error(), _api_error(), _api_error())
+    with pytest.raises(SystemExit):
+        _run_main(monkeypatch, *MAIN_ARGS, "--output", str(tmp_path / "r.pdf"))
+
+
 def test_main_bad_claude_output_exits(monkeypatch, tmp_path, fake_claude):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
-    fake_claude("not json")
+    fake_claude({**GOOD_REVIEW, "findings": []}, {**GOOD_REVIEW, "findings": []})
     with pytest.raises(SystemExit) as e:
         _run_main(monkeypatch, "--file", str(ROOT / "sample_sop.txt"), "--sop-type",
                   "cleaning", "--device-class", "II", "--output", str(tmp_path / "r.pdf"))
@@ -237,7 +338,7 @@ def fake_part11(monkeypatch):
 def test_main_unchanged_when_part11_url_unset(monkeypatch, tmp_path, fake_claude, fake_part11):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
     monkeypatch.delenv("PART11_AUDIT_URL", raising=False)
-    fake_claude(json.dumps(GOOD_REVIEW))
+    fake_claude(GOOD_REVIEW)
     _run_main(monkeypatch, *MAIN_ARGS, "--output", str(tmp_path / "r.pdf"))
     assert fake_part11 == []
 
@@ -247,7 +348,7 @@ def test_main_records_review_when_part11_url_set(monkeypatch, tmp_path, fake_cla
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
     monkeypatch.setenv("PART11_AUDIT_URL", "http://part11.invalid/")
     monkeypatch.setenv("PART11_AUDIT_TOKEN", "tok")
-    fake_claude(json.dumps(GOOD_REVIEW))
+    fake_claude(GOOD_REVIEW)
     _run_main(monkeypatch, *MAIN_ARGS, "--output", str(tmp_path / "r.pdf"))
     (m1, p1, b1, _), (m2, p2, b2, h2) = fake_part11
     assert (m1, p1.split("/")[1:3]) == ("PUT", ["records", "sop_review"])
@@ -263,7 +364,7 @@ def test_main_records_review_when_part11_url_set(monkeypatch, tmp_path, fake_cla
 def test_part11_down_does_not_fail_review(monkeypatch, tmp_path, fake_claude, capsys):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
     monkeypatch.setenv("PART11_AUDIT_URL", "http://127.0.0.1:9")  # nothing listens here
-    fake_claude(json.dumps(GOOD_REVIEW))
+    fake_claude(GOOD_REVIEW)
     pdf = tmp_path / "r.pdf"
     _run_main(monkeypatch, *MAIN_ARGS, "--output", str(pdf))
     assert pdf.stat().st_size > 0

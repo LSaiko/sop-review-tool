@@ -14,7 +14,6 @@ Usage:
 import argparse
 import json
 import os
-import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -23,6 +22,7 @@ from xml.sax.saxutils import escape
 
 import anthropic
 import part11
+import yaml
 import pdfplumber
 from docx import Document
 from reportlab.lib import colors
@@ -30,6 +30,7 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
+from pydantic import ValidationError
 from reportlab.platypus import (
     HRFlowable,
     PageBreak,
@@ -39,6 +40,9 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from schemas import Review
+
+CONFIG_PATH = Path(__file__).resolve().parent / "eval" / "config.yaml"
 
 # ---------------------------------------------------------------------------
 # 21 CFR 820 COMPLIANCE CHECKLIST
@@ -354,88 +358,44 @@ def build_checklist_text(sop_type: str) -> str:
     return "\n".join(lines)
 
 
-def call_claude(sop_text: str, sop_type: str, device_class: str) -> str:
-    """Send the SOP text and checklist to Claude for compliance review.
+def load_config() -> dict:
+    """Model IDs and prices live in eval/config.yaml (single source of truth)."""
+    return yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
 
-    Retries up to 3 times with exponential backoff on transient API errors.
 
-    Args:
-        sop_text: Full plain-text content of the SOP document.
-        sop_type: SOP category (manufacturing, calibration, cleaning, etc.).
-        device_class: FDA device class — "I", "II", or "III".
+def checklist_ids(sop_type: str) -> set[str]:
+    return {i["id"] for i in UNIVERSAL_CHECKLIST + TYPE_SPECIFIC_CHECKLIST.get(sop_type, [])}
 
-    Returns:
-        Raw text response from Claude containing the structured review.
 
-    Raises:
-        anthropic.APIError: If all retry attempts fail.
-    """
-    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from env
+TOOL_NAME = "record_sop_review"
 
-    checklist_text = build_checklist_text(sop_type)
-    class_note = CLASS_NOTES[device_class]
+SYSTEM_PREAMBLE = (
+    "You are a senior FDA compliance specialist with 15 years of medical device "
+    "quality system experience. You review SOPs against 21 CFR Part 820 requirements. "
+    "Be specific, cite regulation sections, and provide actionable recommendations.\n\n"
+    "For each checklist item below, evaluate whether it is PRESENT, INCOMPLETE, or MISSING "
+    "in the SOP.\n"
+    "- PRESENT: The requirement is clearly and adequately addressed.\n"
+    "- INCOMPLETE: The requirement is partially addressed but lacks required detail.\n"
+    "- MISSING: The requirement is entirely absent from the SOP.\n\n"
+    "Report exactly one finding per checklist item, using the checklist ID. Evidence is a "
+    "quote from the SOP, or 'Not found in SOP'. Recommendation is 1-2 actionable sentences, "
+    "or null only if PRESENT. Overall status is READY FOR QA REVIEW, NEEDS REVISION, or "
+    f"MAJOR GAPS. Record the review by calling the {TOOL_NAME} tool.\n\n"
+    "CHECKLIST ITEMS TO EVALUATE:\n"
+)
 
-    system_prompt = (
-        "You are a senior FDA compliance specialist with 15 years of medical device "
-        "quality system experience. You review SOPs against 21 CFR Part 820 requirements. "
-        "Be specific, cite regulation sections, and provide actionable recommendations. "
-        "Always respond in the exact JSON format requested — no preamble, no markdown fences."
-    )
 
-    user_prompt = f"""Review the following Standard Operating Procedure against the 21 CFR 820 compliance checklist.
-
-DEVICE CLASS: {device_class}
-NOTE: {class_note}
-
-SOP TYPE: {sop_type.upper()}
-
---- SOP TEXT START ---
-{sop_text}
---- SOP TEXT END ---
-
-CHECKLIST ITEMS TO EVALUATE:
-{checklist_text}
-
-INSTRUCTIONS:
-For each checklist item, evaluate whether it is PRESENT, INCOMPLETE, or MISSING in the SOP.
-- PRESENT: The requirement is clearly and adequately addressed.
-- INCOMPLETE: The requirement is partially addressed but lacks required detail.
-- MISSING: The requirement is entirely absent from the SOP.
-
-Respond ONLY with a valid JSON object in this exact structure:
-{{
-  "overall_status": "READY FOR QA REVIEW" | "NEEDS REVISION" | "MAJOR GAPS",
-  "overall_rationale": "<1-2 sentence summary of why you assigned this status>",
-  "findings": [
-    {{
-      "id": "<checklist item ID>",
-      "item": "<checklist item name>",
-      "regulation": "<regulation section>",
-      "status": "PRESENT" | "INCOMPLETE" | "MISSING",
-      "evidence": "<quote from SOP that satisfies this item, or 'Not found in SOP'>",
-      "recommendation": "<1-2 sentence actionable recommendation, or null if PRESENT>"
-    }}
-  ]
-}}
-
-Do not include any text outside the JSON object."""
-
-    max_retries = 3
-    base_delay = 5  # seconds
-
+def _create(client, **kwargs):
+    """messages.create with 3 attempts and exponential backoff on transient API errors."""
+    max_retries, base_delay = 3, 5  # seconds
     for attempt in range(1, max_retries + 1):
         try:
-            message = client.messages.create(
-                model="claude-opus-4-8",
-                max_tokens=8192,
-                system=system_prompt,
-                messages=[{"role": "user", "content": user_prompt}],
-            )
-            return message.content[0].text
+            return client.messages.create(**kwargs)
         except anthropic.APIError as exc:
             if attempt == max_retries:
                 raise
-            delay = base_delay * (2 ** (attempt - 1))  # 5s, 10s, 20s
+            delay = base_delay * (2 ** (attempt - 1))  # 5s, 10s
             print(
                 f"      API error on attempt {attempt}/{max_retries}: {exc}. "
                 f"Retrying in {delay}s...",
@@ -444,54 +404,74 @@ Do not include any text outside the JSON object."""
             time.sleep(delay)
 
 
-def parse_claude_response(raw: str) -> dict:
-    """Parse and validate the JSON response from Claude.
+def call_claude(
+    sop_text: str, sop_type: str, device_class: str, model: str | None = None
+) -> tuple[Review, dict]:
+    """Review the SOP via a single forced tool call and validate it against schemas.Review.
 
-    Args:
-        raw: Raw text returned by the Claude API call.
+    A schema-invalid tool call is sent back once as an is_error tool_result; a second
+    invalid call raises ValueError.
 
     Returns:
-        Parsed Python dict containing overall_status and findings list.
-
-    Raises:
-        ValueError: If the response cannot be parsed as valid JSON.
+        (review, meta) where meta has model, usage token counts (summed over attempts),
+        latency_s (wall clock) and attempts.
     """
-    # Strip any accidental markdown fences
-    cleaned = re.sub(r"^```(?:json)?\s*", "", raw.strip())
-    cleaned = re.sub(r"\s*```$", "", cleaned)
+    cfg = load_config()
+    model = model or cfg["default_model"]
+    forced = cfg["models"].get(model, {}).get("forced_tool_choice", True)
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from env
 
-    try:
-        data = json.loads(cleaned)
-    except json.JSONDecodeError as exc:
-        raise ValueError(
-            f"Claude returned non-JSON output. Raw response:\n{raw}\n\nError: {exc}"
-        ) from exc
+    tool = {
+        "name": TOOL_NAME,
+        "description": "Record the 21 CFR 820 compliance review of the SOP.",
+        "input_schema": Review.model_json_schema(),
+    }
+    if forced:
+        tool_choice = {"type": "tool", "name": TOOL_NAME}
+    else:  # models that 400 on forced tool_choice: strict schema + prompt instruction
+        tool["strict"] = True
+        tool_choice = {"type": "auto"}
 
-    required_keys = {"overall_status", "overall_rationale", "findings"}
-    if not required_keys.issubset(data.keys()):
-        raise ValueError(
-            f"Claude response missing required keys. Got: {list(data.keys())}"
+    # Static per SOP type (no timestamps/ids), so the tools+system prefix is cacheable.
+    system = [{
+        "type": "text",
+        "text": SYSTEM_PREAMBLE + build_checklist_text(sop_type),
+        "cache_control": {"type": "ephemeral"},
+    }]
+    messages = [{"role": "user", "content": (
+        f"DEVICE CLASS: {device_class}\nNOTE: {CLASS_NOTES[device_class]}\n\n"
+        f"SOP TYPE: {sop_type.upper()}\n\n"
+        f"--- SOP TEXT START ---\n{sop_text}\n--- SOP TEXT END ---"
+    )}]
+
+    usage = dict.fromkeys(
+        ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"], 0
+    )
+    context = {"allowed_ids": checklist_ids(sop_type)}
+    start = time.perf_counter()
+    for attempt in (1, 2):
+        message = _create(
+            client, model=model, max_tokens=16000, system=system, tools=[tool],
+            tool_choice=tool_choice, messages=messages,
         )
-
-    if not isinstance(data["findings"], list) or not data["findings"]:
-        raise ValueError(
-            "Claude response 'findings' must be a non-empty list. "
-            f"Got: {type(data['findings']).__name__}"
-        )
-
-    valid_statuses = {"PRESENT", "INCOMPLETE", "MISSING"}
-    for i, finding in enumerate(data["findings"]):
-        if not isinstance(finding, dict) or "status" not in finding:
-            raise ValueError(
-                f"Finding at index {i} is malformed (missing 'status'): {finding}"
-            )
-        if finding["status"] not in valid_statuses:
-            raise ValueError(
-                f"Finding '{finding.get('id', i)}' has invalid status "
-                f"'{finding['status']}'. Expected one of {sorted(valid_statuses)}."
-            )
-
-    return data
+        for k in usage:
+            usage[k] += getattr(message.usage, k, 0) or 0
+        block = next((b for b in message.content if b.type == "tool_use"), None)
+        try:
+            if block is None:
+                raise ValueError(f"no {TOOL_NAME} tool call in response")
+            review = Review.model_validate(block.input, context=context)
+            return review, {"model": model, "usage": usage, "attempts": attempt,
+                            "latency_s": round(time.perf_counter() - start, 3)}
+        except (ValidationError, ValueError) as exc:
+            if attempt == 2:
+                raise ValueError(f"Claude output failed schema validation twice: {exc}") from exc
+            messages.append({"role": "assistant", "content": message.content})
+            fix = f"Invalid {TOOL_NAME} input:\n{exc}\nCall {TOOL_NAME} again with corrected input."
+            messages.append({"role": "user", "content": (
+                [{"type": "tool_result", "tool_use_id": block.id, "content": fix, "is_error": True}]
+                if block else fix
+            )})
 
 
 # ---------------------------------------------------------------------------
@@ -711,6 +691,7 @@ def generate_pdf_report(
     sop_filename: str,
     device_class: str,
     sop_type: str,
+    model: str = "claude-opus-4-8",
 ) -> None:
     """Render the compliance review results as a professional PDF report.
 
@@ -813,7 +794,7 @@ def generate_pdf_report(
     story.append(Spacer(1, 4))
     story.append(
         Paragraph(
-            "Generated by Claude claude-opus-4-8 | Anthropic API | "
+            f"Generated by Claude {escape(model)} | Anthropic API | "
             "For quality review use only — not a substitute for qualified regulatory counsel.",
             styles["footer"],
         )
@@ -875,6 +856,11 @@ Examples:
         choices=["manufacturing", "calibration", "cleaning", "inspection", "complaint"],
         help="SOP type: manufacturing | calibration | cleaning | inspection | complaint",
     )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="Claude model ID (default: default_model in eval/config.yaml)",
+    )
     return parser.parse_args()
 
 
@@ -898,22 +884,27 @@ def main() -> None:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(1)
 
+    model = args.model or load_config()["default_model"]
     print(
-        f"[2/4] Sending to Claude (model: claude-opus-4-8) "
+        f"[2/4] Sending to Claude (model: {model}) "
         f"— SOP type: {args.sop_type}, Device class: {args.device_class}"
     )
     try:
-        raw_response = call_claude(sop_text, args.sop_type, args.device_class)
+        review, meta = call_claude(sop_text, args.sop_type, args.device_class, model)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
     except Exception as exc:
         print(f"ERROR: Claude API call failed — {exc}", file=sys.stderr)
         sys.exit(1)
 
-    print("[3/4] Parsing Claude response...")
-    try:
-        review_data = parse_claude_response(raw_response)
-    except ValueError as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        sys.exit(1)
+    u = meta["usage"]
+    print(
+        f"[3/4] Structured review validated (attempts: {meta['attempts']}, "
+        f"{meta['latency_s']}s; tokens in {u['input_tokens']} / out {u['output_tokens']} / "
+        f"cache write {u['cache_creation_input_tokens']} / cache read {u['cache_read_input_tokens']})"
+    )
+    review_data = review.model_dump()
 
     findings = review_data["findings"]
     present_count = sum(1 for f in findings if f["status"] == "PRESENT")
@@ -937,6 +928,7 @@ def main() -> None:
         sop_filename=Path(args.file).name,
         device_class=args.device_class,
         sop_type=args.sop_type,
+        model=model,
     )
 
     print(f"\nDone. Report saved to: {args.output}")

@@ -3,7 +3,7 @@
 revalidate.py — online re-validation harness for sop_review.py.
 
 Runs the full CLI (real Anthropic API call with the configured model, currently
-claude-opus-4-8) against every bundled example SOP, then compares the result to
+default_model in eval/config.yaml) against every bundled example SOP, then compares the result to
 the documented claude-sonnet-4-6 baseline. Use this to re-establish the
 VALIDATED status after a model upgrade (see validation/validation_report.md).
 
@@ -24,6 +24,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from pydantic import ValidationError  # noqa: E402
+
+import sop_review  # noqa: E402
+from schemas import Review  # noqa: E402
 
 # (sop file, sop-type, device-class, baseline overall_status, baseline PRESENT/total)
 CASES = [
@@ -72,6 +77,7 @@ def main() -> None:
 
     errors = 0
     drifts = 0
+    schema_valid = 0
     print(f"=== Re-validation run (model from sop_review.py) → {out_dir} ===\n")
     for sop, sop_type, dclass, base_status, base_score in CASES:
         print(f"* {sop}  [{sop_type}, Class {dclass}]")
@@ -79,6 +85,12 @@ def main() -> None:
         if data is None:
             errors += 1
             continue
+        # Re-check the saved JSON ourselves; the model's own output is not trusted.
+        try:
+            Review.model_validate(data, context={"allowed_ids": sop_review.checklist_ids(sop_type)})
+            schema_valid += 1
+        except ValidationError as exc:
+            print(f"    SCHEMA INVALID: {exc}")
         findings = data["findings"]
         present = sum(1 for f in findings if f["status"] == "PRESENT")
         score = f"{present}/{len(findings)}"
@@ -91,6 +103,7 @@ def main() -> None:
 
     print(f"Done. {len(CASES) - errors}/{len(CASES)} cases ran; "
           f"{drifts} differ from baseline (review required); {errors} errored.")
+    print(f"schema_valid_rate: {schema_valid}/{len(CASES)} = {schema_valid / len(CASES):.2f}")
     sys.exit(1 if errors else 0)
 
 
