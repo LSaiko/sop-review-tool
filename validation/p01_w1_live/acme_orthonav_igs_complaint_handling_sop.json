@@ -1,0 +1,126 @@
+{
+  "overall_status": "READY FOR QA REVIEW",
+  "overall_rationale": "This is a mature, well-constructed complaint handling SOP (Rev. D) for Class III (PMA P150002) and Class II (K201847) devices that addresses all 15 checklist items with substantive detail. Core complaint-handling elements under 21 CFR 820.198 and 21 CFR 803 are strongly addressed: timely intake and acknowledgment, MDR reportability screen with a decision tree and risk-file linkage, documented RCA methodology, and CAPA linkage with a defined trigger threshold. Two minor documentation observations merit QA attention given the Class III scrutiny level: (1) the Materials & Equipment and Definitions sections, while complete for a document-driven process, are appropriately scoped and present; (2) there is a minor internal timing inconsistency between the Responsibilities section (MDR assessment \"within 5 business days\") and Step 3 (investigation \"within 15 calendar days\"), which could create confusion but does not constitute a regulatory gap. All items are PRESENT, so the document is suitable for QA review, with the recommendation that QA verify Appendix A (MDR decision tree) is attached and controlled in EDMS since it is referenced as a separate attachment.",
+  "findings": [
+    {
+      "id": "U01",
+      "item": "Purpose Statement",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This procedure establishes the requirements for receiving, documenting, investigating, and determining Medical Device Report (MDR) reportability for customer complaints related to the Acme OrthoNav SmartRobotics Surgical System and Acme Surgical Navigation System 2.0 (IGS).",
+      "recommendation": null
+    },
+    {
+      "id": "U02",
+      "item": "Scope",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This SOP applies to all complaints received by Quality Assurance from any source (phone, email, field service reports, sales representatives, health care facilities, patients, or regulatory authorities) regarding: - Acme OrthoNav SmartRobotics System (PMA P150002 and supplements) - Acme Surgical Navigation System 2.0 (510(k) K201847)... This SOP does not cover internal non-conformances... or supplier complaints...",
+      "recommendation": null
+    },
+    {
+      "id": "U03",
+      "item": "Responsibilities",
+      "regulation": "21 CFR 820.20(b)",
+      "status": "PRESENT",
+      "evidence": "Section 3 defines CIC, Product Line QA Engineer (QAE), QA Manager, and FSE roles, including 'QA Manager: ... Makes final MDR reportability determination... Approves this SOP and all revisions.' Approval block names author (VP QA), reviewer (Regulatory Affairs), and approver (CQO).",
+      "recommendation": null
+    },
+    {
+      "id": "U04",
+      "item": "References",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "Section 4 cites regulatory (21 CFR 820.198, 820.198(a)/(d)/(e), 21 CFR 803, 803.50, 803.53, FDA guidances), standards (ISO 13485:2016 8.2.2, ISO 14971:2019, MedWatch 3500A), and internal documents (SOP-QC-NCR-001, SOP-QA-CAPA-007, SOP-QA-MDR-001, forms, RMFs).",
+      "recommendation": null
+    },
+    {
+      "id": "U05",
+      "item": "Definitions / Abbreviations",
+      "regulation": "21 CFR 820.3",
+      "status": "PRESENT",
+      "evidence": "Section 5 defines CAPA, CIC, CMS, FSE, FSR, MDR, PMS, QAE, RCA, SOP, and substantive terms 'MDR-Reportable Event' (21 CFR 803.50(a)) and 'Malfunction' (21 CFR 803.3); 'complaint' is defined in Section 2 per 21 CFR 820.3(b).",
+      "recommendation": null
+    },
+    {
+      "id": "U06",
+      "item": "Materials and Equipment List",
+      "regulation": "21 CFR 820.70(g)",
+      "status": "PRESENT",
+      "evidence": "Section 6 enumerates systems/databases (Pilgrim SmartSolve CMS, FDA MedWatch Online), forms (QA-CX-091, QA-MDR-003, MedWatch 3500A), and reference tools (MDR Decision Tree Appendix A, RMF-MAK-001, RMF-IGS-001); Step 3.2 also cites test protocols TP-MAK-FT-001 and TP-IGS-FT-001.",
+      "recommendation": null
+    },
+    {
+      "id": "U07",
+      "item": "Safety Precautions / PPE Requirements",
+      "regulation": "21 CFR 820.70(e)",
+      "status": "PRESENT",
+      "evidence": "Section 7 addresses process-relevant hazards: HIPAA/PHI confidentiality (7.1) and returned device handling under quarantine with non-conforming tag before disassembly (7.2). As a document-driven investigative process no physical PPE is applicable; relevant control (contamination/quarantine) is specified.",
+      "recommendation": null
+    },
+    {
+      "id": "U08",
+      "item": "Step-by-Step Procedure",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "Section 8 provides numbered Steps 1-6 with action-verb sub-steps (e.g., 'CIC opens a new Complaint Record...', 'Conduct Root Cause Analysis (RCA)...', 'QAE completes Form QA-MDR-003...').",
+      "recommendation": null
+    },
+    {
+      "id": "U09",
+      "item": "Documentation / Forms / Records",
+      "regulation": "21 CFR 820.180",
+      "status": "PRESENT",
+      "evidence": "Section 9 specifies Form QA-CX-091, Form QA-MDR-003, MDR Submission (3500A), acknowledgment/closure letters, and CAPA records with retention periods citing 21 CFR 820.198(f) and 803.18.",
+      "recommendation": null
+    },
+    {
+      "id": "U10",
+      "item": "Revision History Table",
+      "regulation": "21 CFR 820.40(b)",
+      "status": "PRESENT",
+      "evidence": "Section 10 table tracks Rev A-D with Date, Author (name/title), and Change Summary, e.g., 'D 2025-03-01 T. Okafor, VP QA Updated regulatory references... added CAPA linkage threshold... added Appendix A MDR decision tree'.",
+      "recommendation": null
+    },
+    {
+      "id": "U11",
+      "item": "Approval Signatures Block",
+      "regulation": "21 CFR 820.40(a)",
+      "status": "PRESENT",
+      "evidence": "APPROVAL SIGNATURES block provides signature and date lines for Prepared by (T. Okafor, VP QA), Reviewed by (C. Martinez, Regulatory Affairs), and Approved by (Dr. J. Mercer, CQO).",
+      "recommendation": null
+    },
+    {
+      "id": "CP01",
+      "item": "Complaint Intake / Acknowledgment",
+      "regulation": "21 CFR 820.198(a)",
+      "status": "PRESENT",
+      "evidence": "Step 1: 'CIC opens a new Complaint Record in Pilgrim SmartSolve... within 24 hours' and 'CIC sends written acknowledgment to complainant within 2 business days of receipt (template: EmailTemplate-ACKMT-001)'; intake channels and minimum data elements are specified.",
+      "recommendation": null
+    },
+    {
+      "id": "CP02",
+      "item": "MDR / Reportability Determination",
+      "regulation": "21 CFR 803 / 820.198(d)",
+      "status": "PRESENT",
+      "evidence": "Step 4 provides a three-question MDR reportability screen per 21 CFR 803.50 with decision logic ('If Q3 = Yes OR (Q1 = Yes AND Q2 = Yes): complaint is MDR-reportable'), references Appendix A decision tree, Form QA-MDR-003, 30-day/5-day clocks, and QA Manager final determination.",
+      "recommendation": null
+    },
+    {
+      "id": "CP03",
+      "item": "Root Cause Analysis Requirement",
+      "regulation": "21 CFR 820.198(e)",
+      "status": "PRESENT",
+      "evidence": "Step 3.3: 'Conduct Root Cause Analysis (RCA) using at minimum a fishbone/Ishikawa diagram or 5-Why analysis. Document RCA findings in the Complaint Record.' with root cause categories enumerated in 3.4.",
+      "recommendation": null
+    },
+    {
+      "id": "CP04",
+      "item": "CAPA Linkage",
+      "regulation": "21 CFR 820.100",
+      "status": "PRESENT",
+      "evidence": "Step 5.3: 'If a systemic issue is identified (same root cause in >=3 complaints within 12 months), initiate CAPA per SOP-QA-CAPA-007; link CAPA number to the Complaint Record in SmartSolve.' Reinforced by QA Manager responsibility to 'initiate CAPA for trends'.",
+      "recommendation": null
+    }
+  ]
+}

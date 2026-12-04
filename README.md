@@ -349,8 +349,8 @@ sop-review-tool/
 sop_review.py
 ├── read_sop_file()          — .txt / .docx ingestion
 ├── build_checklist_text()   — assembles prompt checklist (universal + type-specific)
-├── call_claude()            — Anthropic API call → structured JSON
-├── parse_claude_response()  — validates and parses Claude output
+├── call_claude()            — forced record_sop_review tool call, prompt-cached;
+│                              validated by schemas.Review (one corrective retry)
 └── generate_pdf_report()    — ReportLab PDF builder
     ├── _make_styles()
     ├── _scorecard_table()
@@ -362,7 +362,7 @@ part11.py (only when PART11_AUDIT_URL is set)
 └── verify_signature()       — GET /verify-signature/{id}
 ```
 
-**Model:** `claude-opus-4-8`  
+**Model:** `claude-opus-4-8` by default (`eval/config.yaml`; override with `--model`)  
 **System prompt:** Senior FDA compliance specialist persona (15 years QMS experience)  
 **Output format:** Structured JSON with per-item `status`, `evidence` quote, and `recommendation`  
 **PDF parsing:** `pdfplumber` with layout-preserving text extraction (`layout=True`)
