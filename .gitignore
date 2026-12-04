@@ -43,3 +43,6 @@ dist/
 build/
 *.egg-info/
 tests/w1_live/
+
+# Raw eval runs (score into eval/baseline.json to commit)
+eval/runs/

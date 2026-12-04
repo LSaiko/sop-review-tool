@@ -92,3 +92,25 @@
 - Human labelling of the 860 blank cells (ideally 2 raters on at least the 15 smoke SOPs, for
   agreement). Then W3: an eval runner that scores the model against the labels (per-item accuracy,
   MISSING recall) and a regression gate on `smoke.txt`.
+
+## 2026-12-04 — Week 3: scorer with bootstrap CIs and kappa
+
+**Shipped** (branch `p01/w3-scorer`)
+- `eval/run_eval.py`: runs the reviewer over `--set smoke|full` (15 / 60 SOPs). Variants take their parent's type and class. Raw responses are cached to `eval/runs/<UTC ts>_<model>/responses.jsonl` (review, error, usage, latency, attempts). `--model` defaults to `default_model` in `eval/config.yaml`. `--use-batch` uses the Message Batches API (no schema-repair retry; failures are recorded). `eval/runs/` is gitignored.
+- `sop_review.build_request()` was split out of `call_claude()` so sequential and batch runs send the same request. The CLI and PDF are unchanged.
+- `eval/score.py` (pandas/NumPy): per-status and per-item P/R/F1, macro-F1 over the 3 statuses, **MISSING recall**, Cohen's κ (model vs human, and `--rater2` inter-rater), overall-status accuracy + confusion (`--overall-labels`). 95% CIs come from a percentile bootstrap over SOPs (documents are resampled, not items; 2,000 resamples; seed 20261204). An item with no model answer (failed call or omitted item) is scored as `NO_ANSWER`, so it counts against recall rather than being dropped. Writes `results.json` + `results.md`.
+- `eval/compare.py`: paired bootstrap of macro-F1 (B − A) on shared SOPs, with the same resamples for both runs. Reports the difference, 95% CI and two-sided p.
+- `tests/test_eval.py`: 18 tests on hand-worked fixtures (macro-F1 = 11/18, κ = 7/17, inter-rater κ = 25/32, textbook 2×2 κ = 0.4), bootstrap determinism, document-level resampling, and mocked sequential and batch runs.
+
+**Metrics**
+- Offline suite: 88 passed, coverage 98% (score 100%, compare 100%, run_eval 100%), gate ≥90%.
+- **No model metrics yet.** `eval/baseline.json` was not produced because (a) `eval/golden/labels/` holds only `labels_template.csv` (860 blank cells, no human rater file) and (b) no `ANTHROPIC_API_KEY` was set in this session. Macro-F1 CI, κ and MISSING recall are pending.
+
+**Open issues**
+- Human labels are still the blocker. The default `--labels` path is `eval/golden/labels/rater1.csv`, and a second rater file is needed for inter-rater κ.
+- Human overall-status labels have no home yet. `--overall-labels` takes a `sop_id,overall_status` CSV.
+- Per-item metrics are point estimates only: with ≤60 rows per item, a CI per item would be very wide.
+- Batch runs don't record per-request latency (`batch_elapsed_s` only).
+
+**Next step**
+- Label rater1 (+ rater2 on the smoke set) → `python eval/run_eval.py --set full --use-batch` → `python eval/score.py eval/runs/<dir>` → commit as `eval/baseline.json`. Then W4: a regression gate on `smoke.txt` using `compare.py`.
