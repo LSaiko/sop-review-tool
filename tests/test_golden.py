@@ -210,3 +210,73 @@ def test_smoke_list(expected):
     assert {types[manifest.get(i, i)] for i in ids} == set(ms.TYPE_SPECIFIC_CHECKLIST)
     assert any(i in manifest for i in ids) and any(i not in manifest for i in ids)
 
+
+
+# --- inheritance from parent labels ----------------------------------------
+
+def _base_filled(template, status="PRESENT"):
+    for r in template:
+        if not r["status"] and "__" not in r["sop_id"]:
+            r["status"], r["rater"] = status, "CY"
+    return template
+
+
+def _row(rows, sop, item):
+    return next(r for r in rows if r["sop_id"] == sop and r["item_id"] == item)
+
+
+def test_inherit_missing_parent_fills_everything(template, expected):
+    rows = _base_filled(template, "MISSING")
+    assert vl.inherit_rows(rows) == 560
+    res = vl.validate(rows, *expected)
+    assert res["errors"] == [] and not res["blanks"]
+
+
+def test_inherit_skips_overlapping_and_headless_items(template):
+    rows = _base_filled(template)
+    vl.inherit_rows(rows)
+    v = "acme_orthonav_inspection_sop__delet_U02"  # Scope deleted
+    assert _row(rows, v, "U01")["notes"] == "inherited from acme_orthonav_inspection_sop"
+    assert _row(rows, v, "U02")["rater"] == "manifest"
+    assert _row(rows, v, "I01")["status"] == ""  # no own heading in parent -> rater decides
+    # C04 lived in subsection 9.4, inside section 9 (U09) -> U09 overlaps the edit, stays blank
+    c = "acme_igs_optical_tracker_calibration_sop__delet_C04"
+    assert _row(rows, c, "U09")["status"] == ""
+    assert _row(rows, c, "U08")["status"] == "PRESENT"
+    assert _row(rows, "syn_mfg_04_pouch_sealing__trunc_U08", "U01")["status"] == "PRESENT"
+
+
+def test_inherit_refreshes_but_keeps_manual_edits(template):
+    rows = _base_filled(template)
+    vl.inherit_rows(rows)
+    v, p = "syn_cal_01_torque_wrench__delet_U09", "syn_cal_01_torque_wrench"
+    _row(rows, v, "U02").update(status="INCOMPLETE", notes="checked by hand")
+    _row(rows, p, "U01")["status"] = "INCOMPLETE"
+    vl.inherit_rows(rows)
+    assert _row(rows, v, "U01")["status"] == "INCOMPLETE"
+    assert _row(rows, v, "U02")["status"] == "INCOMPLETE"
+    _row(rows, p, "U01")["status"] = ""  # parent unlabelled again -> inherited row cleared
+    vl.inherit_rows(rows)
+    assert _row(rows, v, "U01")["status"] == ""
+
+
+def test_inherit_needs_one_rater(template):
+    with pytest.raises(ValueError, match="exactly one"):
+        vl.inherit_rows(template)
+    rows = _base_filled(template)
+    rows[0]["rater"] = "XX"
+    with pytest.raises(ValueError, match="exactly one"):
+        vl.inherit_rows(rows)
+
+
+def test_main_inherit(tmp_path, template, capsys):
+    f = tmp_path / "labels_cy.csv"
+    with open(f, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, ms.LABEL_COLS)
+        w.writeheader()
+        w.writerows(_base_filled(template, "MISSING"))
+    assert vl.main(["--inherit", str(f)]) == 0
+    assert "Inherited 560" in capsys.readouterr().out
+    assert sum(r["notes"].startswith("inherited") for r in _read_csv(f)) == 560
+    assert vl.main(["--inherit"]) == 2
+    assert vl.main(["--inherit", str(GOLDEN / "labels" / "labels_template.csv")]) == 2

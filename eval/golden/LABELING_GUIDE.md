@@ -17,9 +17,16 @@ The rules below are based on the checklist descriptions in `sop_review.py`
 3. Rows with `rater = manifest` are seeded edits that are already filled in. Leave `status` as it is.
    If you think the edit did not produce that status (for example, the deleted content also appears
    in another section), write `DISPUTE: <reason>` in `notes`.
-4. Run `python eval/golden/validate_labels.py eval/golden/labels/labels_<initials>.csv` until it
+4. After you label the base SOPs, run
+   `python eval/golden/validate_labels.py --inherit eval/golden/labels/labels_<initials>.csv`.
+   This copies your parent label onto a variant's rows when the edit can't have changed it. That is the
+   case when the parent is MISSING, or when the item has its own heading outside the edited section.
+   Copied rows are noted `inherited from <parent>`. The remaining variant rows stay blank for you to
+   label. Check the copied rows against the diff. If you change one, delete its `inherited` note,
+   because the next `--inherit` run overwrites rows that still have it.
+5. Run `python eval/golden/validate_labels.py eval/golden/labels/labels_<initials>.csv` until it
    reports 0 errors and 0 blanks.
-5. Sign the rater block at the end of this file in your own copy, or in the PR.
+6. Sign the rater block at the end of this file in your own copy, or in the PR.
 
 Base SOPs are in `base/`, and the sop_id is the file name. Seeded variants are in `seeded/variants/`.
 A variant differs from its parent by one edit, listed in `seeded/seeded_manifest.csv`. You may read

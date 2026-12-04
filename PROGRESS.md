@@ -62,15 +62,21 @@
 - `eval/golden/validate_labels.py`: checks that each (sop, item) is labelled exactly once per rater,
   that statuses are valid, that seeded rows match the manifest, and that there are no unknown pairs.
   It reports disputes, blank cells and the estimated labelling time.
+- `validate_labels.py --inherit <file>`: after the base SOPs are labelled, copies the rater's own
+  parent label onto variant rows the edit can't have changed (the parent is MISSING, or the item has
+  its own heading outside the edited section; edits only remove text). Rows are noted
+  `inherited from <parent>` and refreshed on each run. This is human labels copied, not model output.
 - `eval/golden/smoke.txt`: 15 SOPs for PR runs (10 base + 5 seeded, 3 per SOP type).
-- `tests/test_golden.py`: 22 offline tests: determinism, committed outputs equal regeneration, a
+- `tests/test_golden.py`: 27 offline tests: determinism, committed outputs equal regeneration, a
   different seed changes the choices, manifest shape, each validator error path, and the smoke list
   coverage. CI now also measures coverage of `eval/`.
 
 **Metrics**
-- Offline suite: 65 passed; coverage 97% (make_seeded 100%, validate_labels 97%); gate ≥90%.
+- Offline suite: 70 passed; coverage 97% (make_seeded 100%, validate_labels 98%); gate ≥90%.
 - No base labels have been filled in yet. Blank status cells: **860** (base 300, seeded 560) across 60 SOPs.
   Estimated labelling time: **~8.8 h** (8 min to read each base SOP, 2 min per variant, 20 s per cell).
+  With `--inherit`, 0–195 seeded cells remain after base labelling (195 if every parent item is
+  PRESENT, 0 if all are MISSING), instead of 560. Realistic total is about 4–5 h.
 
 **Open issues**
 - The seeded expectations are design intent: a deleted section's content may also appear elsewhere.
