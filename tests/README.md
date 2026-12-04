@@ -13,7 +13,7 @@ hook. The Claude API is mocked; no test makes a live call. CI runs it on every p
 python -m venv .venv
 # Windows: .venv\Scripts\activate    |  macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt pytest pytest-cov
-pytest tests/ --cov=sop_review --cov=part11 --cov-fail-under=90
+pytest tests/ --cov=sop_review --cov=part11 --cov=schemas --cov=eval --cov-fail-under=90
 ```
 
 ## Online re-validation (requires ANTHROPIC_API_KEY)

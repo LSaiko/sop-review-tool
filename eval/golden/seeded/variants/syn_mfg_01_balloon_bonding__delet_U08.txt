@@ -1,0 +1,127 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-MFG-BB-104
+Title:            Thermal Bonding of PTCA Balloon to Catheter Shaft
+Department:       Catheter Manufacturing, Kestrel Vascular Inc.
+Effective Date:   2026-03-02
+Revision:         C
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+This procedure defines how operators thermally bond the nylon-12 balloon to the
+Pebax catheter shaft on the KV-PTCA 2.5–4.0 mm product family so that every
+bond meets the validated tensile and leak requirements.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+Applies to the proximal and distal balloon bonds made on laser bonders LB-01
+and LB-02 in Cleanroom 2 by certified catheter assembly operators. It covers
+set-up, bonding, in-process testing and line clearance. It does not cover
+balloon forming (SOP-MFG-BF-101) or final packaging (SOP-PKG-007).
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Assembly Operator     Performs bonding and in-process checks; records results.
+Line Lead             Verifies set-up parameters before the first bond of each
+                      shift; signs the traveler.
+Manufacturing Eng.    Owns this SOP; maintains bonder recipes.
+Quality Engineer      Reviews and approves the SOP; dispositions NCRs.
+QA Manager            Final approval of this SOP and its revisions.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.70 Production and process controls
+  - 21 CFR 820.75 Process validation
+  - 21 CFR 820.90 Nonconforming product
+  - ISO 10555-4:2023 Intravascular catheters — balloon dilatation catheters
+  - ISO 14644-1:2015 Cleanrooms — classification of air cleanliness
+  - PV-BB-104 Process Validation Report, Laser Balloon Bonding
+  - SOP-QA-NCR-002 Nonconforming Material Control
+  - SOP-FAC-012 Cleanroom Gowning
+
+-------------------------------------------------------------------------------
+5. DEFINITIONS AND ABBREVIATIONS
+-------------------------------------------------------------------------------
+Bond zone     The 1.5 mm overlap where balloon neck and shaft are fused.
+IQ/OQ/PQ      Installation, Operational and Performance Qualification.
+NCR           Nonconformance Report.
+PTCA          Percutaneous Transluminal Coronary Angioplasty.
+Traveler      The paper work order that accompanies each lot (Form MFG-TR-01).
+
+-------------------------------------------------------------------------------
+6. MATERIALS AND EQUIPMENT
+-------------------------------------------------------------------------------
+  - Laser bonder LB-01 or LB-02 (CO2, 30 W) with recipe BB104-REV-C loaded
+  - Heat-shrink PET sleeve, part 400-112 (single use)
+  - Stainless mandrel, 0.014 in, part 400-210
+  - Tensile tester TT-03 with 10 N load cell (calibrated)
+  - Leak test fixture LT-02, 20 atm
+  - Isopropyl alcohol 99%, lint-free wipes, magnifier 10x
+
+-------------------------------------------------------------------------------
+7. ENVIRONMENTAL CONDITIONS
+-------------------------------------------------------------------------------
+Bonding is performed only in Cleanroom 2 (ISO 14644-1 Class 7). Temperature
+must be 20–24 °C and relative humidity 30–50 %. The operator checks the
+room monitor display at shift start and records both values on the traveler.
+If either value is out of range, stop work and notify the Line Lead.
+
+-------------------------------------------------------------------------------
+8. SAFETY PRECAUTIONS AND PPE
+-------------------------------------------------------------------------------
+  - Class 4 laser enclosed; never defeat the door interlock.
+  - Wear cleanroom gown, hood, nitrile gloves and safety glasses per SOP-FAC-012.
+  - Bonded parts are hot (up to 90 °C) for 30 s after the cycle; use tweezers.
+
+-------------------------------------------------------------------------------
+9. EQUIPMENT QUALIFICATION
+-------------------------------------------------------------------------------
+LB-01 and LB-02 are qualified under IQ-LB-01/02, OQ-LB-01/02 and PQ in
+PV-BB-104. Do not use a bonder whose qualification status tag is expired or
+missing. Any recipe change requires re-qualification per SOP-VAL-003.
+
+-------------------------------------------------------------------------------
+11. IN-PROCESS INSPECTION CHECKPOINTS
+-------------------------------------------------------------------------------
+Hold point 1  First 5 bonds of each shift: tensile test on TT-03, minimum
+              5.0 N. Do not continue production until all 5 pass.
+Hold point 2  Every 50th bond: leak test at 20 atm for 30 s, no bubbles.
+Hold point 3  100 % visual at 10x: no voids, burn marks or flash > 0.1 mm.
+
+-------------------------------------------------------------------------------
+12. NON-CONFORMANCE REPORTING
+-------------------------------------------------------------------------------
+Any bond failing a hold point is tagged red, placed in the locked MRB bin and
+recorded on the traveler. The operator stops the line and notifies the Line
+Lead. The Line Lead opens an NCR per SOP-QA-NCR-002 within the same shift.
+Product made since the last passing hold point is quarantined pending QE review.
+
+-------------------------------------------------------------------------------
+13. DOCUMENTATION AND RECORDS
+-------------------------------------------------------------------------------
+  - Traveler MFG-TR-01: environmental readings, hold-point results, signatures
+  - Tensile print-outs stapled to the traveler
+  - NCRs filed per SOP-QA-NCR-002
+Records are retained for the life of the device plus 2 years.
+
+-------------------------------------------------------------------------------
+14. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author        Change Summary
+A    2023-05-10  J. Varga      Initial release
+B    2024-11-04  J. Varga      Added hold point 3 after CAPA-24-031
+C    2026-02-15  M. Duarte     Recipe updated to BB104-REV-C; humidity limit added
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Prepared by:  _________________________    Date: __________
+              M. Duarte, Manufacturing Engineer
+Reviewed by:  _________________________    Date: __________
+              L. Ferris, Quality Engineer
+Approved by:  _________________________    Date: __________
+              S. Abara, QA Manager

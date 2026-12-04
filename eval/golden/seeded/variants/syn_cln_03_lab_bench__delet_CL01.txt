@@ -1,0 +1,19 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+Lab Cleaning Procedure
+QC-LAB-07
+Brightwater Orthopaedics QC Laboratory
+
+-------------------------------------------------------------------------------
+1. SCOPE
+-------------------------------------------------------------------------------
+QC laboratory benches, fume hood work surfaces and the balance table used for
+bioburden and cleanliness testing of finished implants.
+
+-------------------------------------------------------------------------------
+2. HOW TO CLEAN
+-------------------------------------------------------------------------------
+Spray the bench with disinfectant and wipe it down. Clean the balance table
+with a dry cloth only. Clean up spills right away. Empty the waste bins.
+Make sure everything looks clean before starting tests. Lab staff should
+clean regularly.
+

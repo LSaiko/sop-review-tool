@@ -1,0 +1,74 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-QC-RI-044
+Title:            Incoming Inspection of Medical-Grade Polycarbonate Resin
+Department:       Receiving Inspection, Halden Monitoring Systems
+Effective Date:   2025-07-07
+Revision:         B
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+To inspect incoming lots of polycarbonate resin before release to molding.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+Resin grades PC-2458 and PC-2858 received in 25 kg bags or 500 kg octabins
+from approved suppliers.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Receiving Inspector inspects the resin and completes the receiving record.
+Quality Engineer reviews failures.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.80(b)
+  - Resin specification SPEC-RM-2458
+  - Approved Supplier List
+
+-------------------------------------------------------------------------------
+5. DEFINITIONS
+-------------------------------------------------------------------------------
+CoA    Certificate of Analysis supplied with each lot.
+MFI    Melt flow index.
+
+-------------------------------------------------------------------------------
+6. EQUIPMENT
+-------------------------------------------------------------------------------
+  - Moisture analyzer MA-1
+  - Melt flow indexer MFI-2
+
+-------------------------------------------------------------------------------
+7. SAFETY
+-------------------------------------------------------------------------------
+Bags weigh 25 kg; use the lift assist. Wear gloves and safety glasses.
+
+-------------------------------------------------------------------------------
+8. SAMPLING
+-------------------------------------------------------------------------------
+Take samples from a few bags in each lot.
+
+-------------------------------------------------------------------------------
+10. PROCEDURE
+-------------------------------------------------------------------------------
+10.1  Check the shipment against the purchase order.
+10.2  Verify the CoA and supplier status.
+10.3  Take samples and perform visual, MFI and moisture tests.
+10.4  Record results on the receiving record RR-044.
+10.5  Apply a green ACCEPTED or red REJECTED label to each bag.
+
+-------------------------------------------------------------------------------
+11. DISPOSITION
+-------------------------------------------------------------------------------
+Rejected lots are moved to the hold cage.
+
+-------------------------------------------------------------------------------
+12. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author      Change Summary
+A    2024-05-02  D. Ekström  Initial release
+B    2025-06-30  D. Ekström  Added PC-2858

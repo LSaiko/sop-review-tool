@@ -1,0 +1,20 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+Work Instruction: Temperature Data Logger Check
+WI-FAC-019  Rev 0
+Tidewell Medical Supplies — Warehouse
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+Make sure the warehouse temperature loggers read correctly, because the
+finished goods storage area must stay between 15 and 30 °C.
+
+-------------------------------------------------------------------------------
+2. STEPS
+-------------------------------------------------------------------------------
+Once a year, put each logger next to the reference
+
+-------------------------------------------------------------------------------
+3. REFERENCE THERMOMETER
+-------------------------------------------------------------------------------
+Use the reference thermometer kept in the QA office.

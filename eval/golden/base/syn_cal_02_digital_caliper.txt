@@ -1,0 +1,78 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-CAL-DC-003
+Title:            In-House Calibration of Digital Calipers
+Department:       Quality Control, Brightwater Orthopaedics
+Effective Date:   2025-04-01
+Revision:         B
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+To calibrate 0–150 mm and 0–300 mm digital calipers used for dimensional
+inspection of implants and instruments.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+All digital calipers with an asset tag issued to QC and Production.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+QC Technician performs the calibration. QC Supervisor reviews the records.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.72
+  - ISO 13385-1:2019 Calipers
+
+-------------------------------------------------------------------------------
+5. EQUIPMENT
+-------------------------------------------------------------------------------
+  - Grade 0 gauge block set (steel), asset GB-01
+  - Ring gauge 25.000 mm, asset RG-25
+  - Granite surface plate
+
+-------------------------------------------------------------------------------
+6. CALIBRATION INTERVAL
+-------------------------------------------------------------------------------
+Calipers are calibrated every 12 months.
+
+-------------------------------------------------------------------------------
+7. TRACEABILITY
+-------------------------------------------------------------------------------
+Gauge blocks GB-01 and ring gauge RG-25 are calibrated every 2 years by an
+accredited laboratory with certificates traceable to NIST.
+
+-------------------------------------------------------------------------------
+8. PROCEDURE
+-------------------------------------------------------------------------------
+8.1  Clean the jaws and check for burrs or damage.
+8.2  Close the jaws and zero the display.
+8.3  Measure gauge blocks at 10, 50, 100 and 150 mm (and 300 mm where
+     applicable) with the outside jaws.
+8.4  Measure RG-25 with the inside jaws.
+8.5  Each reading must be within ±0.02 mm of nominal.
+8.6  Record readings on Form QC-CAL-03.
+8.7  If the caliper fails, remove it from service and inform the QC Supervisor.
+8.8  Apply a calibration sticker to passing calipers.
+
+-------------------------------------------------------------------------------
+9. RECORDS
+-------------------------------------------------------------------------------
+Form QC-CAL-03 is filed in the calibration binder.
+
+-------------------------------------------------------------------------------
+10. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author      Change Summary
+A    2023-03-15  T. Moss     Initial release
+B    2025-03-20  T. Moss     Added 300 mm calipers
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Author:    T. Moss       ____________   Date: ________
+Approver:  QA Manager    ____________   Date: ________

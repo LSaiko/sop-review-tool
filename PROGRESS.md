@@ -42,3 +42,53 @@
 **Next step**
 - W2: human-labelled ground truth per checklist item for the 5 example SOPs (not model output),
   then per-item agreement metrics and a regression gate.
+
+## 2026-12-04 — Week 2: golden set scaffolding + labelling guide
+
+**Shipped** (branch `p01/w2-golden-set`)
+- `eval/golden/LABELING_GUIDE.md`: decision rules for PRESENT / INCOMPLETE / MISSING for all 31 checklist
+  items, each with 1 positive and 1 borderline example. The examples are invented on processes
+  outside the golden set, so the guide doesn't decide any golden label in advance. It also has a
+  "when unsure → the less favourable status + `UNSURE:` note" rule, a DISPUTE route for seeded rows,
+  and a rater sign-off block.
+- `eval/golden/base/`: 20 base SOPs. 4 are frozen copies of `examples/`; 16 are original synthetic
+  SOPs (fictional companies, each marked "SYNTHETIC — written for evaluation"). There are 4 per SOP
+  type, ranging from strong to weak. `index.csv` gives the sop_type and device class for each.
+- `eval/golden/seeded/make_seeded.py`: makes 40 variants, 2 per base SOP (delete a section →
+  MISSING; keep the first 20% of a section's words → INCOMPLETE). It uses RNG seed 20261204 and logs
+  each edit in `seeded_manifest.csv` (with the removed line range). It also rebuilds
+  `labels/labels_template.csv`: 900 rows (60 SOPs × 15 items), with the 40 seeded items
+  pre-filled as `rater=manifest`.
+- `eval/golden/validate_labels.py`: checks that each (sop, item) is labelled exactly once per rater,
+  that statuses are valid, that seeded rows match the manifest, and that there are no unknown pairs.
+  It reports disputes, blank cells and the estimated labelling time.
+- `validate_labels.py --inherit <file>`: after the base SOPs are labelled, copies the rater's own
+  parent label onto variant rows the edit can't have changed (the parent is MISSING, or the item has
+  its own heading outside the edited section; edits only remove text). Rows are noted
+  `inherited from <parent>` and refreshed on each run. This is human labels copied, not model output.
+- `eval/golden/smoke.txt`: 15 SOPs for PR runs (10 base + 5 seeded, 3 per SOP type).
+- `tests/test_golden.py`: 27 offline tests: determinism, committed outputs equal regeneration, a
+  different seed changes the choices, manifest shape, each validator error path, and the smoke list
+  coverage. CI now also measures coverage of `eval/`.
+
+**Metrics**
+- Offline suite: 70 passed; coverage 97% (make_seeded 100%, validate_labels 98%); gate ≥90%.
+- No base labels have been filled in yet. Blank status cells: **860** (base 300, seeded 560) across 60 SOPs.
+  Estimated labelling time: **~8.8 h** (8 min to read each base SOP, 2 min per variant, 20 s per cell).
+  With `--inherit`, 0–195 seeded cells remain after base labelling (195 if every parent item is
+  PRESENT, 0 if all are MISSING), instead of 560. Realistic total is about 4–5 h.
+
+**Open issues**
+- The seeded expectations are design intent: a deleted section's content may also appear elsewhere.
+  Raters flag these with DISPUTE; disputed variants should be regenerated or dropped, not relabelled.
+- One edit can change items other than the targeted one (for example, deleting a Materials section
+  that contains the gauge list). Those items stay blank for the human rater.
+- `syn_mfg_04_pouch_sealing` has only one truncatable section, so both of its variants edit U08.
+- The section finder relies on headings; type-specific content that sits inside PROCEDURE in the
+  4 examples is seeded less often.
+- The labelling-time constants are guesses. Update them after the first few SOPs.
+
+**Next step**
+- Human labelling of the 860 blank cells (ideally 2 raters on at least the 15 smoke SOPs, for
+  agreement). Then W3: an eval runner that scores the model against the labels (per-item accuracy,
+  MISSING recall) and a regression gate on `smoke.txt`.

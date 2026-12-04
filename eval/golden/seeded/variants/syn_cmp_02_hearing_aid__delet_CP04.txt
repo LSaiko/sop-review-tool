@@ -1,0 +1,64 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-CS-CMP-005
+Title:            Handling Customer Complaints — Air-Conduction Hearing Aids
+Department:       Customer Service / Quality, Brightwater Hearing
+Effective Date:   2025-10-15
+Revision:         B
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+To describe how customer complaints about Brightwater hearing aids are
+recorded and resolved.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+All complaints received by the customer service team by phone, e-mail or
+through audiologists about BW-100 and BW-200 hearing aids.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Customer Service Representative (CSR): logs complaints.
+Quality Engineer: reviews complaints and decides on reporting and investigation.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.198
+  - 21 CFR 803
+
+-------------------------------------------------------------------------------
+5. COMPLAINT INTAKE
+-------------------------------------------------------------------------------
+The CSR enters the complaint in the complaint log with the customer name,
+device serial number, date and description. The customer is thanked and told
+the complaint will be reviewed.
+
+-------------------------------------------------------------------------------
+6. REPORTABILITY
+-------------------------------------------------------------------------------
+The Quality Engineer decides if the complaint must be reported to FDA under
+21 CFR 803. Complaints involving injury (for example ear canal injury or
+burns from a battery) should be reported.
+
+-------------------------------------------------------------------------------
+7. INVESTIGATION
+-------------------------------------------------------------------------------
+Returned devices are tested in the repair lab against the factory test
+specification. The Quality Engineer records the cause of failure in the
+complaint log where it can be determined.
+
+-------------------------------------------------------------------------------
+9. RECORDS
+-------------------------------------------------------------------------------
+Complaint log entries are kept for 2 years.
+
+-------------------------------------------------------------------------------
+10. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author      Change Summary
+A    2023-09-01  C. Walsh    Initial release
+B    2025-10-01  C. Walsh    Added BW-200

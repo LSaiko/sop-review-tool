@@ -1,0 +1,132 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-CAL-TW-012
+Title:            Calibration of Click-Type Torque Wrenches and Torque Screwdrivers
+Department:       Metrology Laboratory, Kestrel Vascular Inc.
+Effective Date:   2026-01-20
+Revision:         D
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+This procedure defines how the Metrology Laboratory calibrates click-type
+torque wrenches and torque screwdrivers used in device assembly, so that
+applied torque is accurate to ±4 % of setting.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+Covers all adjustable click-type torque tools from 0.1 to 50 N·m listed in the
+calibration database under category TQ. It does not cover electronic torque
+drivers (SOP-CAL-ED-014) or torque analyzers themselves (calibrated by an
+ISO/IEC 17025 accredited external laboratory).
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Metrology Technician  Performs calibration, labels tools, records data.
+Metrology Lead        Reviews every certificate before release; owns this SOP.
+Production Supervisor Returns tools by the due date; quarantines overdue tools.
+Quality Engineer      Performs impact assessments for out-of-tolerance tools.
+QA Manager            Approves this SOP.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.72 Inspection, measuring, and test equipment
+  - ISO 6789-1:2017 Assembly tools for screws and nuts — hand torque tools
+  - ISO 6789-2:2017 Calibration requirements and determination of uncertainty
+  - ISO/IEC 17025:2017
+  - SOP-QA-NCR-002 Nonconforming Material Control
+  - SOP-QA-CAPA-001 Corrective and Preventive Action
+
+-------------------------------------------------------------------------------
+5. DEFINITIONS AND ABBREVIATIONS
+-------------------------------------------------------------------------------
+As-found       Reading taken before any adjustment.
+As-left        Reading taken after adjustment, if any.
+OOT            Out of tolerance: as-found error greater than ±4 % of setting.
+TUR            Test Uncertainty Ratio; must be ≥ 4:1.
+
+-------------------------------------------------------------------------------
+6. MATERIALS AND EQUIPMENT
+-------------------------------------------------------------------------------
+  - Torque analyzer TA-01 (0.1–5 N·m) and TA-02 (2–50 N·m)
+  - Loading fixture LF-1 with square-drive adapters 1/4 in and 3/8 in
+  - Calibration labels, part MET-LBL-02
+  - Calibration record Form MET-TQ-01
+
+-------------------------------------------------------------------------------
+7. SAFETY PRECAUTIONS AND PPE
+-------------------------------------------------------------------------------
+Wear safety glasses. Secure the tool in the fixture before loading; a slipping
+drive can strike the hand. Do not exceed the analyzer's rated capacity.
+
+-------------------------------------------------------------------------------
+8. CALIBRATION INTERVAL
+-------------------------------------------------------------------------------
+Standard interval is 6 months, based on ISO 6789-2 guidance of 5,000 cycles or
+12 months, shortened because production tools exceed 5,000 cycles in about
+7 months. Tools with two consecutive in-tolerance results may move to
+9 months with Metrology Lead approval; any OOT result returns the tool to
+6 months.
+
+-------------------------------------------------------------------------------
+9. TRACEABILITY
+-------------------------------------------------------------------------------
+TA-01 and TA-02 are calibrated annually by an ISO/IEC 17025 accredited
+laboratory whose certificates state traceability to NIST. Certificates are
+kept in the Metrology file. The combined TUR must be at least 4:1.
+
+-------------------------------------------------------------------------------
+10. PROCEDURE
+-------------------------------------------------------------------------------
+10.1  Check the tool is clean and undamaged; reject if the ratchet slips.
+10.2  Exercise the tool 5 times at its maximum setting.
+10.3  Mount the tool in LF-1 on the correct analyzer.
+10.4  Take 5 as-found readings each at 20 %, 60 % and 100 % of range.
+10.5  If all readings are within ±4 %, go to 10.7.
+10.6  If any reading is outside ±4 %, record as-found data, follow
+      Section 11, adjust per the manufacturer's manual and repeat 10.4
+      for as-left data.
+10.7  Apply a calibration label (Section 12) and update the database.
+
+-------------------------------------------------------------------------------
+11. OUT-OF-TOLERANCE RESPONSE
+-------------------------------------------------------------------------------
+11.1  Tag the tool "OOT — DO NOT USE" and open an NCR per SOP-QA-NCR-002.
+11.2  The Quality Engineer identifies all lots assembled with the tool since its
+      last in-tolerance calibration and assesses product impact within 5
+      working days.
+11.3  If product impact is possible, the QE escalates to CAPA per
+      SOP-QA-CAPA-001.
+
+-------------------------------------------------------------------------------
+12. CALIBRATION LABEL REQUIREMENTS
+-------------------------------------------------------------------------------
+The label (MET-LBL-02) is placed on the handle where it is visible in use and
+does not cover the scale. It shows: asset ID, calibration date, due date and
+technician initials. Tools with a limited range show "LIMITED: x–y N·m".
+
+-------------------------------------------------------------------------------
+13. DOCUMENTATION AND RECORDS
+-------------------------------------------------------------------------------
+Form MET-TQ-01 (as-found/as-left data, analyzer ID, signatures) is scanned into
+the calibration database. Retain for 10 years.
+
+-------------------------------------------------------------------------------
+14. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author       Change Summary
+C    2024-07-01  R. Hale      Added TUR requirement
+D    2026-01-10  R. Hale      Interval reduced to 6 months (CAPA-25-044)
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Prepared by:  _________________________    Date: __________
+              R. Hale, Metrology Lead
+Reviewed by:  _________________________    Date: __________
+              L. Ferris, Quality Engineer
+Approved by:  _________________________    Date: __________
+              S. Abara, QA Manager

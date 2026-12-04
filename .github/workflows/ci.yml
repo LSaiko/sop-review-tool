@@ -22,4 +22,4 @@ jobs:
       run: pip install -r requirements.txt pytest pytest-cov
     # No ANTHROPIC_API_KEY in CI: the Claude call is mocked in every test.
     - name: Run test suite with coverage
-      run: pytest tests/ -v --cov=sop_review --cov=part11 --cov=schemas --cov-report=term-missing --cov-fail-under=90
+      run: pytest tests/ -v --cov=sop_review --cov=part11 --cov=schemas --cov=eval --cov-report=term-missing --cov-fail-under=90

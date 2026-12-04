@@ -1,0 +1,16 @@
+# PR smoke set: 15 golden SOPs (10 base + 5 seeded), 3 per sop type. One sop_id per line.
+acme_igs_optical_tracker_calibration_sop
+syn_cal_01_torque_wrench
+syn_cal_01_torque_wrench__trunc_C01
+syn_cln_01_cleanroom_surfaces
+syn_cln_03_lab_bench
+acme_orthonav_instrument_cleaning_sop__delet_U03
+acme_orthonav_igs_complaint_handling_sop
+syn_cmp_02_hearing_aid
+syn_cmp_01_glucose_meter__trunc_CP01
+acme_orthonav_inspection_sop
+syn_ins_01_infusion_set_final
+syn_ins_02_resin_incoming__delet_I01
+syn_mfg_01_balloon_bonding
+syn_mfg_04_pouch_sealing
+syn_mfg_02_conformal_coating__delet_U10
