@@ -1,0 +1,80 @@
+name: Eval gate
+
+# PR: smoke set (15 SOPs) when the prompt, schema, model config or eval code changes.
+# Weekly + manual: full set (60 SOPs) via the Message Batches API (50% cheaper).
+# Never runs on push. Gate rule: eval/gate.py.
+on:
+  pull_request:
+    branches: [ main ]
+    paths: [ "sop_review.py", "schemas.py", "eval/config.yaml", "eval/*.py" ]
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model ID from eval/config.yaml (blank = default_model)"
+        required: false
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SET: ${{ github.event_name == 'pull_request' && 'smoke' || 'full' }}
+    steps:
+    - name: Skip without API key
+      if: env.ANTHROPIC_API_KEY == ''
+      run: |
+        echo "::notice::ANTHROPIC_API_KEY is not available (forked PR or unset secret); eval gate skipped."
+        echo "Eval gate skipped: no ANTHROPIC_API_KEY (forked PR or unset secret)." >> "$GITHUB_STEP_SUMMARY"
+    - uses: actions/checkout@v4
+      if: env.ANTHROPIC_API_KEY != ''
+    - uses: actions/setup-python@v5
+      if: env.ANTHROPIC_API_KEY != ''
+      with:
+        python-version: "3.12"
+    - name: Install dependencies
+      if: env.ANTHROPIC_API_KEY != ''
+      run: pip install -r requirements.txt
+    - name: Run eval
+      if: env.ANTHROPIC_API_KEY != ''
+      env:
+        MODEL: ${{ inputs.model }}
+      run: |
+        MODEL_ARG=""
+        if [ -n "$MODEL" ]; then MODEL_ARG="--model $MODEL"; fi
+        BATCH_ARG=""
+        if [ "$SET" = "full" ]; then BATCH_ARG="--use-batch"; fi
+        python eval/run_eval.py --set "$SET" $MODEL_ARG $BATCH_ARG
+        echo "RUN_DIR=$(ls -d eval/runs/*/ | tail -1)" >> "$GITHUB_ENV"
+    - name: Score, cost, gate
+      if: env.ANTHROPIC_API_KEY != ''
+      run: |
+        if [ -f eval/golden/labels/rater1.csv ]; then
+          python eval/score.py "$RUN_DIR"
+        else
+          echo "::notice::No human labels (eval/golden/labels/rater1.csv); macro-F1 not evaluated."
+        fi
+        python eval/costs.py "$RUN_DIR"
+        set +e
+        python eval/gate.py "$RUN_DIR" --set "$SET" > gate.md
+        status=$?
+        set -e
+        cat gate.md >> "$GITHUB_STEP_SUMMARY"
+        cat gate.md
+        exit $status
+    - uses: actions/upload-artifact@v4
+      if: always() && env.ANTHROPIC_API_KEY != ''
+      with:
+        name: eval-run-${{ env.SET }}-${{ github.run_id }}
+        path: |
+          ${{ env.RUN_DIR }}
+          eval/telemetry.csv

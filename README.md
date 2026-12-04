@@ -314,6 +314,39 @@ Each generated report contains:
 
 ---
 
+## Evaluation
+
+The reviewer is scored against **human** labels on a golden set (`eval/golden/`: 20 base SOPs +
+40 seeded variants; smoke subset of 15). Model output is never used as a label.
+
+**Results:** none yet. Human labels (`eval/golden/labels/rater1.csv`) and `eval/baseline.json`
+do not exist, so no macro-F1 / κ / MISSING-recall numbers are reported. The model comparison
+table (Opus 5.5 / Sonnet 5.5 / Haiku 5.5: macro-F1 ± CI, MISSING recall, κ, $/SOP, p95 latency)
+will be filled from a real run, not estimated.
+
+**How to run**
+
+```bash
+python eval/run_eval.py --set smoke                       # or --set full --use-batch [--model ID]
+python eval/score.py eval/runs/<dir>                      # needs human labels
+python eval/costs.py eval/runs/<dir>                      # $/SOP, p50/p95 latency, cache hits -> eval/telemetry.csv
+python eval/gate.py  eval/runs/<dir> --set smoke          # exit 1 = gate failed
+python eval/compare.py eval/runs/<A> eval/runs/<B>        # paired bootstrap, B - A
+```
+
+**Gate rule** (`.github/workflows/eval.yml`): on PRs touching `sop_review.py`, `schemas.py`,
+`eval/config.yaml` or `eval/*.py`, the smoke set runs; weekly (Mon 06:00 UTC) and on manual
+dispatch, the full set runs via the Batches API. The job **fails** if the schema-valid rate is
+< 99% or macro-F1 drops > 5% relative to `eval/baseline.json`. Results go to the job summary and
+the run folder is uploaded as an artifact. Without `ANTHROPIC_API_KEY` (forked PRs) the job is
+skipped with a notice.
+
+**Validation statement.** *Acceptance criteria:* predefined above (schema-valid ≥ 99%, macro-F1
+≥ 0.95 × baseline). *Objective evidence:* `results.json`, `costs.json` and the gate table, stored
+as CI artifacts per run with git SHA. *Deviations:* the F1 criterion is currently NOT EVALUATED
+because no human labels exist; until they do, no model or prompt change may be accepted on
+eval evidence. Prices and model IDs live only in `eval/config.yaml`.
+
 ## Repository Structure
 
 ```

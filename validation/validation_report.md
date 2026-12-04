@@ -64,6 +64,22 @@ A third negative-control test was run with a deliberately stripped SOP (internal
 | PDF generation success | 100% | Core deliverable |
 | Consistent overall status | ≥ 95% across 5 repeated runs | Model output should be stable for identical input |
 
+### 3.2a Acceptance Criterion for Model and Prompt Changes (scored gate)
+
+`tests/revalidate.py` drift reports are **no longer** the acceptance evidence for a model upgrade
+or prompt change; they remain a manual smoke check only. The acceptance criterion is the scored
+regression gate (`eval/gate.py`, run by `.github/workflows/eval.yml`):
+
+| Criterion | Threshold | Evidence |
+|---|---|---|
+| Schema-valid responses | ≥ 99% of SOPs | `costs.json` in the run artifact |
+| Macro-F1 (PRESENT/INCOMPLETE/MISSING vs human labels) | ≥ 95% of `eval/baseline.json` (≤5% relative drop) | `results.json`, 95% bootstrap CI over SOPs |
+| Model upgrade | the above on the **full** set, plus a paired bootstrap (`eval/compare.py`) showing no significant drop | `compare.py` output attached to the change record |
+
+Ground truth is human labels only (`eval/golden/labels/`); model output is never used as a label.
+Until human labels and a baseline exist, the F1 criterion is reported as NOT EVALUATED and a
+model change **cannot** be accepted.
+
 ### 3.3 Consistency Testing
 
 Each test SOP was submitted to Claude five (5) times with identical prompts. Overall status (`READY FOR QA REVIEW` / `NEEDS REVISION` / `MAJOR GAPS`) and individual item statuses were compared across runs.
