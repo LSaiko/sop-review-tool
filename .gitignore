@@ -28,6 +28,7 @@ findings.json
 # Test artifacts
 tests/results/
 .pytest_cache/
+.coverage
 
 # IDE / editor
 .vscode/
