@@ -1,0 +1,23 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+SOP: Pouch Sealing
+Doc No: PKG-05   Rev 1
+Company: Tidewell Medical Supplies
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+To seal tongue depressors and cotton applicators into peel pouches on the
+heat sealer so that pouches stay closed during shipping and storage.
+
+-------------------------------------------------------------------------------
+2. PROCEDURE
+-------------------------------------------------------------------------------
+Turn on the sealer and let it warm up. Put product in the pouch. Place the
+open end in the jaws and press the foot pedal. Check that the seal looks okay
+and put the pouch in the box. Every hour peel one pouch to check the seal.
+If seals look bad, adjust the temperature. Write the lot number on the box.
+
+-------------------------------------------------------------------------------
+3. NOTES
+-------------------------------------------------------------------------------
+The sealer is hot. Keep hands out of the jaws. Use gloves.

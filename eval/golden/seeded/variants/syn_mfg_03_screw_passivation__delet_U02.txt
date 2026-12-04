@@ -1,0 +1,67 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-MFG-PS-031
+Title:            Citric Acid Passivation of Stainless Steel Bone Screws
+Department:       Finishing, Brightwater Orthopaedics
+Effective Date:   2025-06-12
+Revision:         A
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+This SOP describes passivation of 316L bone screws.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Finishing technicians perform passivation. The finishing supervisor reviews
+records. Quality approves the procedure.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - ASTM A967/A967M Chemical Passivation Treatments for Stainless Steel Parts
+  - ASTM F86 Surface Preparation and Marking of Metallic Surgical Implants
+
+-------------------------------------------------------------------------------
+5. MATERIALS AND EQUIPMENT
+-------------------------------------------------------------------------------
+  - Citric acid passivation bath, tank PT-2
+  - Alkaline cleaner tank AC-1
+  - DI water rinse tanks R-1 and R-2
+  - Stainless baskets
+  - Drying oven DO-1
+
+-------------------------------------------------------------------------------
+6. SAFETY
+-------------------------------------------------------------------------------
+Wear chemical goggles, apron and nitrile gloves when working at the tanks.
+Eyewash station is located next to tank PT-2.
+
+-------------------------------------------------------------------------------
+7. PROCEDURE
+-------------------------------------------------------------------------------
+7.1  Load screws into baskets, no more than one layer deep.
+7.2  Immerse in alkaline cleaner AC-1 for 10 minutes at 60 °C.
+7.3  Rinse in R-1.
+7.4  Immerse in citric acid bath PT-2 (Method Citric 2 of ASTM A967) for
+     20 minutes at 50 °C.
+7.5  Rinse in R-2, then a final DI rinse.
+7.6  Dry in DO-1 at 80 °C for 30 minutes.
+7.7  Pull 2 screws per lot for the water immersion test per ASTM A967.
+7.8  Move lot to laser marking.
+
+-------------------------------------------------------------------------------
+8. NONCONFORMANCE
+-------------------------------------------------------------------------------
+If rust appears on the test screws, notify the supervisor.
+
+-------------------------------------------------------------------------------
+9. RECORDS
+-------------------------------------------------------------------------------
+Record lot number, bath temperatures and test result in the passivation log.
+
+-------------------------------------------------------------------------------
+10. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev A  2025-06-12  Initial release.

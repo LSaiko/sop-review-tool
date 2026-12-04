@@ -1,0 +1,135 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-FAC-CR-008
+Title:            Cleaning and Disinfection of ISO Class 7 Cleanroom Surfaces
+Department:       Facilities / Contamination Control, Kestrel Vascular Inc.
+Effective Date:   2025-11-03
+Revision:         E
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+This procedure specifies the agents, methods
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+Applies to all fixed surfaces in Cleanrooms 1 and 2 (ISO 14644-1 Class 7) and
+their gowning rooms, cleaned by contract cleaning staff and trained
+production operators. Process equipment is cleaned per its own equipment
+SOP and is outside this scope.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Cleaning Staff        Clean per this SOP and sign the cleaning log.
+Area Supervisor       Verifies the cleaning log daily; reports missed cleans.
+Contamination Control Specialist
+                      Owns this SOP; trends EM data; approves agent changes.
+QA                    Approves the SOP; reviews deviations.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.70(e) Contamination control
+  - 21 CFR 820.70(f) Buildings
+  - ISO 14644-1:2015 and ISO 14644-5:2004 Cleanroom operations
+  - SOP-FAC-EM-009 Environmental Monitoring
+  - SOP-QA-DEV-004 Deviation Management
+  - DVR-FAC-008 Disinfectant Efficacy Validation Report
+
+-------------------------------------------------------------------------------
+5. DEFINITIONS AND ABBREVIATIONS
+-------------------------------------------------------------------------------
+Contact time   Time a surface must stay visibly wet with disinfectant.
+EM             Environmental monitoring.
+Sporicide      Agent validated to kill bacterial spores.
+WFI            Water for injection (used for residue removal wipes).
+
+-------------------------------------------------------------------------------
+6. MATERIALS AND EQUIPMENT
+-------------------------------------------------------------------------------
+  - Pre-saturated sterile 70 % IPA wipes, part FAC-210
+  - Quaternary ammonium disinfectant, 1:128 dilution, part FAC-220
+  - Hydrogen peroxide / peracetic acid sporicide, ready to use, part FAC-230
+  - Sterile WFI, 1 L bottles
+  - Two-bucket mop system and cleanroom mop heads, part FAC-240
+  - Low-lint polyester wipes, part FAC-250
+
+-------------------------------------------------------------------------------
+7. SAFETY PRECAUTIONS AND PPE
+-------------------------------------------------------------------------------
+Full cleanroom gowning per SOP-FAC-012 plus chemical splash goggles when
+mixing or applying sporicide. Never mix quaternary disinfectant with
+sporicide. SDS sheets are posted in the gowning room.
+
+-------------------------------------------------------------------------------
+8. CLEANING AGENT SPECIFICATIONS
+-------------------------------------------------------------------------------
+Agent                    Concentration      Contact time   Use
+70 % IPA                 ready to use       1 min          work surfaces, daily
+Quaternary ammonium      1:128 in WFI       10 min         floors/walls, weekly
+H2O2/peracetic sporicide ready to use       10 min         all surfaces, monthly
+Prepared quaternary solution expires 24 h after mixing; label the container
+with time of preparation. Agents are validated in DVR-FAC-008.
+
+-------------------------------------------------------------------------------
+9. CLEANING FREQUENCY / SCHEDULE
+-------------------------------------------------------------------------------
+Area                        Daily      Weekly          Monthly
+Work surfaces, pass-throughs IPA wipe   —               Sporicide
+Floors                      Quat mop   Quat mop        Sporicide
+Walls and doors             —          Quat wipe       Sporicide
+Ceilings and light fittings —          —               Quat wipe (quarterly)
+Daily cleaning is done at the end of the last production shift.
+
+-------------------------------------------------------------------------------
+10. PROCEDURE
+-------------------------------------------------------------------------------
+10.1  Remove waste and loose items from the area.
+10.2  Clean from clean to dirty: ceilings, walls, work surfaces, then floors,
+      working from the back of the room towards the exit.
+10.3  Apply agent with overlapping strokes; keep the surface wet for the full
+      contact time.
+10.4  For floors use the two-bucket system; change solution every 50 m².
+10.5  After sporicide, perform the residue wipe in Section 11.
+10.6  Sign the area cleaning log (Form FAC-CL-08).
+
+-------------------------------------------------------------------------------
+11. RESIDUE VERIFICATION
+-------------------------------------------------------------------------------
+Sporicide and quaternary agents leave residue. After the monthly sporicide
+clean, wipe work surfaces with WFI-wetted polyester wipes. Verify absence of
+residue by visual check under raking light (no streaks or film) and by a
+monthly swab of 3 surfaces for pH (6.0–8.0). Results go on Form FAC-CL-08.
+
+-------------------------------------------------------------------------------
+12. DEVIATIONS AND NON-CONFORMANCE
+-------------------------------------------------------------------------------
+A missed or incomplete clean, wrong agent, expired solution or failed residue
+check is a deviation. The cleaner informs the Area Supervisor immediately,
+who records it per SOP-QA-DEV-004 within 24 h. Contamination Control assesses
+EM data for the affected period and decides whether production must stop.
+
+-------------------------------------------------------------------------------
+13. DOCUMENTATION AND RECORDS
+-------------------------------------------------------------------------------
+Form FAC-CL-08 Area Cleaning Log (one per room per month), solution
+preparation labels, and deviation records. Retain 5 years.
+
+-------------------------------------------------------------------------------
+14. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author        Change Summary
+D    2024-06-12  P. Okoye      Added sporicide rotation
+E    2025-10-20  P. Okoye      Added pH residue swab after EM excursion DEV-25-118
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Prepared by:  _________________________    Date: __________
+              P. Okoye, Contamination Control Specialist
+Reviewed by:  _________________________    Date: __________
+              H. Brandt, Facilities Manager
+Approved by:  _________________________    Date: __________
+              S. Abara, QA Manager

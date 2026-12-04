@@ -1,0 +1,108 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-MFG-CC-220
+Title:            Conformal Coating of Patient Monitor Main PCB Assemblies
+Department:       Electronics Assembly, Halden Monitoring Systems
+Effective Date:   2025-09-01
+Revision:         B
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+To describe the selective conformal coating of the HM-500 patient monitor main
+board so that coated boards meet the insulation-resistance and coverage
+requirements of drawing 500-PCB-001.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+This SOP covers masking, selective spray coating on coater SC-1, UV cure and
+coating inspection for assembly 500-PCBA-001 at the Halden Line 3. Rework of
+coated boards is covered by SOP-MFG-RW-221.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Coating Operator      Runs the coater and performs inspections in this SOP.
+Production Supervisor Ensures operators are trained; reviews batch records.
+Process Engineer      Maintains coater programs and this SOP.
+Quality Assurance     Approves the SOP and dispositions rejected boards.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.70
+  -
+
+-------------------------------------------------------------------------------
+5. DEFINITIONS
+-------------------------------------------------------------------------------
+Keep-out area   Region of the board that must remain uncoated (connectors,
+                test points), shown in red on drawing 500-PCB-001.
+UV              Ultraviolet.
+
+-------------------------------------------------------------------------------
+6. MATERIALS AND EQUIPMENT
+-------------------------------------------------------------------------------
+  - Selective coater SC-1 with program HM500-CC-B
+  - Acrylic UV-cure coating, part 900-031, with UV tracer
+  - Masking boots, part 900-040 (connectors J1–J6)
+  - UV cure conveyor UV-2
+  - Black-light inspection station with 5x lamp
+
+-------------------------------------------------------------------------------
+7. SAFETY PRECAUTIONS AND PPE
+-------------------------------------------------------------------------------
+Coating is a skin and eye irritant. Wear nitrile gloves, safety glasses and an
+ESD smock. Operate SC-1 only with the fume extraction running. Never look into
+the UV cure tunnel.
+
+-------------------------------------------------------------------------------
+8. ENVIRONMENTAL CONDITIONS
+-------------------------------------------------------------------------------
+Coat in the controlled area of Line 3 (ESD-protected area). Keep temperature
+between 18 and 28 °C. Humidity is monitored by Facilities.
+
+-------------------------------------------------------------------------------
+9. PROCEDURE
+-------------------------------------------------------------------------------
+9.1  Confirm program HM500-CC-B is loaded on SC-1.
+9.2  Fit masking boots on connectors J1–J6.
+9.3  Load boards in the SC-1 conveyor, component side up.
+9.4  Run the coating program.
+9.5  Pass boards through UV-2 at the posted belt speed.
+9.6  Remove masking boots.
+9.7  Inspect each board under black light (see Section 10).
+9.8  Record serial numbers and results on the batch record.
+
+-------------------------------------------------------------------------------
+10. IN-PROCESS INSPECTION
+-------------------------------------------------------------------------------
+Each board is inspected under black light after cure. Coating must cover all
+areas outside the keep-out regions with no bubbles, bridging or bare spots
+per IPC-A-610H Section 10.8. Keep-out areas must be free of coating.
+
+-------------------------------------------------------------------------------
+11. NONCONFORMING BOARDS
+-------------------------------------------------------------------------------
+Boards that fail inspection are placed in the red reject tray and logged on the
+batch record. Quality Assurance dispositions them per SOP-QA-NC-010.
+
+-------------------------------------------------------------------------------
+12. RECORDS
+-------------------------------------------------------------------------------
+Batch record BR-CC-220 is completed for each lot and filed with the device
+history record.
+
+-------------------------------------------------------------------------------
+13. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author       Change Summary
+A    2024-02-01  K. Lind      Initial release
+B    2025-08-20  K. Lind      Changed to UV-cure acrylic coating
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Prepared by:  _________________________    Date: __________
+Approved by:  _________________________    Date: __________

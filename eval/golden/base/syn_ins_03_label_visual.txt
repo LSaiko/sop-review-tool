@@ -1,0 +1,28 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+LABEL INSPECTION
+Doc QC-LBL-02 Rev A
+Kestrel Vascular Inc.
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+Check device labels before they are applied to cartons so that wrong or
+misprinted labels do not reach customers.
+
+-------------------------------------------------------------------------------
+2. INSPECTION
+-------------------------------------------------------------------------------
+Compare each label roll to the approved label master. Check the product code,
+lot number, expiry date, UDI barcode and symbols. Labels should be clear and
+correct. Scan a few barcodes with the scanner. If something is wrong, give
+the roll to the supervisor. Good rolls go to the packaging line.
+
+-------------------------------------------------------------------------------
+3. RECORDS
+-------------------------------------------------------------------------------
+Write the roll numbers on the label log and sign it.
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Approved by: QA ______________   Date: ________

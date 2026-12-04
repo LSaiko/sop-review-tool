@@ -1,0 +1,15 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+SOP: Pouch Sealing
+Doc No: PKG-05   Rev 1
+Company: Tidewell Medical Supplies
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+To seal tongue depressors and cotton applicators into peel pouches on the
+heat sealer so that pouches stay closed during shipping and storage.
+
+-------------------------------------------------------------------------------
+3. NOTES
+-------------------------------------------------------------------------------
+The sealer is hot. Keep hands out of the jaws. Use gloves.

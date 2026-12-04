@@ -1,0 +1,74 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-MOL-CL-016
+Title:            Cleaning of Injection Mold Tools for Luer Connector Production
+Department:       Molding, Halden Monitoring Systems
+Effective Date:   2025-02-10
+Revision:         A
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+To remove polycarbonate residue, release agent and grease from the cavities and
+parting lines of luer connector mold tools so that molded parts are free of
+contamination and flash.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+Mold tools T-110 through T-118 used on presses P3 and P4.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+Mold Technician cleans the tools. Molding Supervisor checks the log.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.70(e)
+  - Tool maintenance manual TMM-110
+
+-------------------------------------------------------------------------------
+5. MATERIALS
+-------------------------------------------------------------------------------
+  - Mold cleaner spray (solvent-based)
+  - Brass brushes, cotton swabs, lint-free cloths
+  - Compressed air, filtered
+
+-------------------------------------------------------------------------------
+7. CLEANING AGENT
+-------------------------------------------------------------------------------
+Use the approved solvent mold cleaner from the stores list.
+
+-------------------------------------------------------------------------------
+8. PROCEDURE
+-------------------------------------------------------------------------------
+8.1  Lock out the press and open the mold.
+8.2  Spray cleaner on cavities and parting line.
+8.3  Brush with brass brush; do not use steel tools on cavity surfaces.
+8.4  Wipe clean with a lint-free cloth.
+8.5  Blow out vents and cooling lines with filtered air.
+8.6  Visually check the cavities are clean and dry.
+8.7  Remove lockout and mold 10 shots; scrap them before resuming production.
+
+-------------------------------------------------------------------------------
+9. CLEANING FREQUENCY
+-------------------------------------------------------------------------------
+Clean at every tool change and at least once every 24 hours of production,
+or sooner if parts show splay, black specks or flash.
+
+-------------------------------------------------------------------------------
+10. RECORDS
+-------------------------------------------------------------------------------
+Sign and date the tool cleaning log on the press.
+
+-------------------------------------------------------------------------------
+11. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev A  2025-02-10  B. Sato  Initial release
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Prepared by: B. Sato        Approved by: ____________________

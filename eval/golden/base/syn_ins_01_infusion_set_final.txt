@@ -1,0 +1,127 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+STANDARD OPERATING PROCEDURE
+Document Number:  SOP-QC-FI-150
+Title:            Final Inspection of Gravity Infusion Sets Before Sterilization
+Department:       Quality Control, Tidewell Medical Supplies
+Effective Date:   2026-05-18
+Revision:         C
+
+-------------------------------------------------------------------------------
+1. PURPOSE
+-------------------------------------------------------------------------------
+This procedure defines the sampling, inspection methods and acceptance criteria
+used by QC to release lots of TW-IV-150 gravity infusion sets to ethylene oxide
+sterilization.
+
+-------------------------------------------------------------------------------
+2. SCOPE
+-------------------------------------------------------------------------------
+Applies to every packaged, unsterilized lot of TW-IV-150 (20 drops/mL) and
+TW-IV-160 (60 drops/mL) infusion sets. Incoming inspection of components and
+post-sterilization release are covered by SOP-QC-II-140 and SOP-QA-REL-170.
+
+-------------------------------------------------------------------------------
+3. RESPONSIBILITIES
+-------------------------------------------------------------------------------
+QC Inspector          Pulls samples, performs tests, records results.
+QC Supervisor         Reviews the inspection record; releases or holds lot.
+Quality Engineer      Maintains the sampling plan and this SOP.
+QA Manager            Approves this SOP; approves use-as-is dispositions.
+
+-------------------------------------------------------------------------------
+4. REFERENCES
+-------------------------------------------------------------------------------
+  - 21 CFR 820.80 Receiving, in-process, and finished device acceptance
+  - 21 CFR 820.86 Acceptance status
+  - ANSI/ASQ Z1.4-2003 (R2018) Sampling Procedures for Inspection by Attributes
+  - ISO 8536-4:2019 Infusion equipment — infusion sets for single use, gravity feed
+  - Drawing TW-IV-150-DWG Rev F
+  - SOP-QA-NCR-002 Nonconforming Material Control
+
+-------------------------------------------------------------------------------
+5. DEFINITIONS AND ABBREVIATIONS
+-------------------------------------------------------------------------------
+AQL      Acceptable Quality Limit.
+Critical defect  A defect likely to cause patient harm (e.g., leak, missing
+         spike cap, occluded lumen).
+Major defect     A defect likely to cause device failure in use.
+Minor defect     A cosmetic defect without effect on function.
+
+-------------------------------------------------------------------------------
+6. MATERIALS AND EQUIPMENT
+-------------------------------------------------------------------------------
+6.1  Inspection Equipment / Gauges
+     - Leak tester LK-04 (pressure decay, 50 kPa), calibrated per SOP-CAL-PD-021
+     - Flow rate rig FR-02 with 1 m head height and balance BAL-07
+     - Steel rule 2 m, calibrated; tube OD go/no-go gauge G-150
+     All equipment must carry a current calibration label; do not use
+     equipment past its due date.
+6.2  Materials
+     - Distilled water, timer, inspection light box (1,000 lux)
+
+-------------------------------------------------------------------------------
+7. SAFETY PRECAUTIONS AND PPE
+-------------------------------------------------------------------------------
+Wear clean nitrile gloves to protect product. Spike points are sharp; keep
+caps on except during flow testing.
+
+-------------------------------------------------------------------------------
+8. SAMPLING PLAN
+-------------------------------------------------------------------------------
+Sample per ANSI/ASQ Z1.4, single sampling, normal inspection, General
+Inspection Level II. AQLs: critical 0.065, major 0.65, minor 2.5. For a lot of
+3,201–10,000 units this is sample size code L, n = 200. Switching to tightened
+inspection follows Z1.4 rules and is recorded on the inspection record.
+
+-------------------------------------------------------------------------------
+9. ACCEPTANCE CRITERIA
+-------------------------------------------------------------------------------
+Attribute            Method                    Criterion             Class
+Leak                 LK-04, 50 kPa, 15 s       decay ≤ 0.5 kPa       Critical
+Spike cap present    visual                    present, intact       Critical
+Flow rate            FR-02, 1 m head, 60 s     ≥ 1,000 mL/10 min     Major
+Overall length       steel rule                1,500 ± 20 mm         Major
+Tube OD              gauge G-150               go/no-go pass         Major
+Print legibility     light box                 fully legible         Minor
+Accept the lot if defects found are at or below the Z1.4 acceptance number
+for each class; reject if at or above the rejection number.
+
+-------------------------------------------------------------------------------
+10. PROCEDURE
+-------------------------------------------------------------------------------
+10.1  Verify lot number and quantity against the traveler.
+10.2  Pull n samples at random from at least 5 cartons.
+10.3  Perform each test in Section 9 and record results per unit.
+10.4  Classify any defects and compare counts to accept/reject numbers.
+10.5  Complete the inspection record and pass it to the QC Supervisor.
+
+-------------------------------------------------------------------------------
+11. DISPOSITION AUTHORITY
+-------------------------------------------------------------------------------
+Only the QC Supervisor (or delegate named on the training matrix) may release
+a lot to sterilization. Rejected lots are placed on hold and handled per
+SOP-QA-NCR-002; only the QA Manager may approve a use-as-is or rework
+disposition.
+
+-------------------------------------------------------------------------------
+12. DOCUMENTATION AND RECORDS
+-------------------------------------------------------------------------------
+Final inspection record QC-FI-150 (per unit results, equipment IDs, signatures)
+is filed in the device history record.
+
+-------------------------------------------------------------------------------
+13. REVISION HISTORY
+-------------------------------------------------------------------------------
+Rev  Date        Author       Change Summary
+B    2025-01-07  E. Novak     Added TW-IV-160
+C    2026-05-02  E. Novak     Leak test moved to pressure decay (LK-04)
+
+-------------------------------------------------------------------------------
+APPROVAL SIGNATURES
+-------------------------------------------------------------------------------
+Prepared by:  _________________________    Date: __________
+              E. Novak, Quality Engineer
+Reviewed by:  _________________________    Date: __________
+              G. Huang, QC Supervisor
+Approved by:  _________________________    Date: __________
+              A. Rowe, QA Manager

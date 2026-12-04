@@ -1,0 +1,17 @@
+SYNTHETIC — written for evaluation. Fictional company; not a real controlled document.
+Work Instruction: Temperature Data Logger Check
+WI-FAC-019  Rev 0
+Tidewell Medical Supplies — Warehouse
+
+-------------------------------------------------------------------------------
+2. STEPS
+-------------------------------------------------------------------------------
+Once a year, put each logger next to the reference thermometer for one hour.
+Compare the readings. If the difference is more than 1 °C, replace the
+battery and check again, or buy a new logger. Write the result on the
+logger list and put a sticker on the logger with the date.
+
+-------------------------------------------------------------------------------
+3. REFERENCE THERMOMETER
+-------------------------------------------------------------------------------
+Use the reference thermometer kept in the QA office.

@@ -1,0 +1,41 @@
+variant,parent,item_id,edit_type,expected_status,detail
+acme_igs_optical_tracker_calibration_sop__delet_C04,acme_igs_optical_tracker_calibration_sop,C04,delete,MISSING,'9.4 Calibration Label Specification' lines 250-259
+acme_igs_optical_tracker_calibration_sop__trunc_U08,acme_igs_optical_tracker_calibration_sop,U08,truncate,INCOMPLETE,"'8. PROCEDURE' lines 143-234 (656 words, kept 20%)"
+acme_orthonav_igs_complaint_handling_sop__delet_U01,acme_orthonav_igs_complaint_handling_sop,U01,delete,MISSING,'1. PURPOSE' lines 9-17
+acme_orthonav_igs_complaint_handling_sop__trunc_U07,acme_orthonav_igs_complaint_handling_sop,U07,truncate,INCOMPLETE,"'7. SAFETY PRECAUTIONS' lines 138-151 (104 words, kept 20%)"
+acme_orthonav_inspection_sop__delet_U02,acme_orthonav_inspection_sop,U02,delete,MISSING,'2. SCOPE' lines 17-34
+acme_orthonav_inspection_sop__trunc_U05,acme_orthonav_inspection_sop,U05,truncate,INCOMPLETE,"'5. DEFINITIONS AND ABBREVIATIONS' lines 96-114 (81 words, kept 20%)"
+acme_orthonav_instrument_cleaning_sop__delet_U03,acme_orthonav_instrument_cleaning_sop,U03,delete,MISSING,'3. RESPONSIBILITIES' lines 36-59
+acme_orthonav_instrument_cleaning_sop__trunc_U02,acme_orthonav_instrument_cleaning_sop,U02,truncate,INCOMPLETE,"'2. SCOPE' lines 20-35 (109 words, kept 20%)"
+syn_cal_01_torque_wrench__delet_U09,syn_cal_01_torque_wrench,U09,delete,MISSING,'13. DOCUMENTATION AND RECORDS' lines 111-116
+syn_cal_01_torque_wrench__trunc_C01,syn_cal_01_torque_wrench,C01,truncate,INCOMPLETE,"'8. CALIBRATION INTERVAL' lines 68-73 (51 words, kept 20%)"
+syn_cal_02_digital_caliper__delet_U04,syn_cal_02_digital_caliper,U04,delete,MISSING,'4. REFERENCES' lines 25-30
+syn_cal_02_digital_caliper__trunc_U08,syn_cal_02_digital_caliper,U08,truncate,INCOMPLETE,"'8. PROCEDURE' lines 52-61 (83 words, kept 20%)"
+syn_cal_03_temp_logger__delet_U01,syn_cal_03_temp_logger,U01,delete,MISSING,'1. PURPOSE' lines 6-11
+syn_cal_03_temp_logger__trunc_U08,syn_cal_03_temp_logger,U08,truncate,INCOMPLETE,"'2. STEPS' lines 15-19 (53 words, kept 20%)"
+syn_cln_01_cleanroom_surfaces__delet_CL04,syn_cln_01_cleanroom_surfaces,CL04,delete,MISSING,'9. CLEANING FREQUENCY / SCHEDULE' lines 78-87
+syn_cln_01_cleanroom_surfaces__trunc_U01,syn_cln_01_cleanroom_surfaces,U01,truncate,INCOMPLETE,"'1. PURPOSE' lines 12-15 (33 words, kept 20%)"
+syn_cln_02_mold_tool__delet_U07,syn_cln_02_mold_tool,U07,delete,MISSING,'6. SAFETY' lines 39-44
+syn_cln_02_mold_tool__trunc_U01,syn_cln_02_mold_tool,U01,truncate,INCOMPLETE,"'1. PURPOSE' lines 12-15 (29 words, kept 20%)"
+syn_cln_03_lab_bench__delet_CL01,syn_cln_03_lab_bench,CL01,delete,MISSING,'3. CHEMICALS' lines 20-23
+syn_cln_03_lab_bench__trunc_U08,syn_cln_03_lab_bench,U08,truncate,INCOMPLETE,"'2. HOW TO CLEAN' lines 15-19 (40 words, kept 20%)"
+syn_cmp_01_glucose_meter__delet_U03,syn_cmp_01_glucose_meter,U03,delete,MISSING,'3. RESPONSIBILITIES' lines 24-36
+syn_cmp_01_glucose_meter__trunc_CP01,syn_cmp_01_glucose_meter,CP01,truncate,INCOMPLETE,"'8. COMPLAINT INTAKE AND ACKNOWLEDGMENT' lines 78-83 (48 words, kept 20%)"
+syn_cmp_02_hearing_aid__delet_CP04,syn_cmp_02_hearing_aid,CP04,delete,MISSING,'8. CORRECTIVE ACTION' lines 54-59
+syn_cmp_02_hearing_aid__trunc_CP01,syn_cmp_02_hearing_aid,CP01,truncate,INCOMPLETE,"'5. COMPLAINT INTAKE' lines 36-39 (30 words, kept 20%)"
+syn_cmp_03_wheelchair_cushion__delet_U08,syn_cmp_03_wheelchair_cushion,U08,delete,MISSING,'2. WHAT TO DO' lines 11-18
+syn_cmp_03_wheelchair_cushion__trunc_U01,syn_cmp_03_wheelchair_cushion,U01,truncate,INCOMPLETE,"'1. PURPOSE' lines 8-10 (28 words, kept 20%)"
+syn_ins_01_infusion_set_final__delet_U04,syn_ins_01_infusion_set_final,U04,delete,MISSING,'4. REFERENCES' lines 31-40
+syn_ins_01_infusion_set_final__trunc_U01,syn_ins_01_infusion_set_final,U01,truncate,INCOMPLETE,"'1. PURPOSE' lines 12-15 (25 words, kept 20%)"
+syn_ins_02_resin_incoming__delet_I01,syn_ins_02_resin_incoming,I01,delete,MISSING,'9. ACCEPTANCE CRITERIA' lines 55-63
+syn_ins_02_resin_incoming__trunc_U08,syn_ins_02_resin_incoming,U08,truncate,INCOMPLETE,"'10. PROCEDURE' lines 67-72 (45 words, kept 20%)"
+syn_ins_03_label_visual__delet_U09,syn_ins_03_label_visual,U09,delete,MISSING,'3. RECORDS' lines 20-24
+syn_ins_03_label_visual__trunc_U08,syn_ins_03_label_visual,U08,truncate,INCOMPLETE,"'2. INSPECTION' lines 15-19 (51 words, kept 20%)"
+syn_mfg_01_balloon_bonding__delet_U08,syn_mfg_01_balloon_bonding,U08,delete,MISSING,'10. PROCEDURE' lines 87-98
+syn_mfg_01_balloon_bonding__trunc_U01,syn_mfg_01_balloon_bonding,U01,truncate,INCOMPLETE,"'1. PURPOSE' lines 12-15 (33 words, kept 20%)"
+syn_mfg_02_conformal_coating__delet_U10,syn_mfg_02_conformal_coating,U10,delete,MISSING,'13. REVISION HISTORY' lines 100-106
+syn_mfg_02_conformal_coating__trunc_U04,syn_mfg_02_conformal_coating,U04,truncate,INCOMPLETE,"'4. REFERENCES' lines 34-39 (28 words, kept 20%)"
+syn_mfg_03_screw_passivation__delet_U02,syn_mfg_03_screw_passivation,U02,delete,MISSING,'2. SCOPE' lines 14-20
+syn_mfg_03_screw_passivation__trunc_U06,syn_mfg_03_screw_passivation,U06,truncate,INCOMPLETE,"'5. MATERIALS AND EQUIPMENT' lines 36-41 (27 words, kept 20%)"
+syn_mfg_04_pouch_sealing__delet_U08,syn_mfg_04_pouch_sealing,U08,delete,MISSING,'2. PROCEDURE' lines 12-19
+syn_mfg_04_pouch_sealing__trunc_U08,syn_mfg_04_pouch_sealing,U08,truncate,INCOMPLETE,"'2. PROCEDURE' lines 15-19 (62 words, kept 20%)"
