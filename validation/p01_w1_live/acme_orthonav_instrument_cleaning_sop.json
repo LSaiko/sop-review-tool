@@ -1,0 +1,126 @@
+{
+  "overall_status": "NEEDS REVISION",
+  "overall_rationale": "This is a well-constructed, detailed cleaning SOP for an accessory to a Class III (PMA P150002) device, and the vast majority of checklist items are fully addressed with strong technical specificity (cleaning agents, concentrations, contact times, A0 validation, rinse verification, NCR linkage, and frequency schedule). However, applying the heightened scrutiny required for a Class III device, two deficiencies prevent a \"READY FOR QA REVIEW\" determination: the Revision History Table required by 21 CFR 820.40(b) is entirely absent (the document explicitly states revision history is \"not yet established\"), which is a document control gap, and the materials/equipment list contains conditional (\"if available\") equipment and a calibration provision (\"if available\") that introduce ambiguity for a validated Class III cleaning process. For a Class III device, any documentation gap is a critical deficiency, so the SOP must be revised before QA approval.",
+  "findings": [
+    {
+      "id": "U01",
+      "item": "Purpose Statement",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This procedure establishes the manual and automated cleaning requirements for reusable OrthoNav SmartRobotics surgical instruments prior to sterilization, to remove biological soil, lubricant residue, and bone cement particulates that could compromise sterility assurance or cause instrument malfunction during robotic-assisted total knee and hip arthroplasty procedures.",
+      "recommendation": null
+    },
+    {
+      "id": "U02",
+      "item": "Scope",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This SOP applies to the following reusable components of the OrthoNav SmartRobotics Instrument Set (Catalog No. 7,207-052 series): - OrthoNav bone cutting burrs ... This SOP does not apply to: - Single-use components ... - The robotic arm itself ... - Implant trials or final implant components",
+      "recommendation": null
+    },
+    {
+      "id": "U03",
+      "item": "Responsibilities",
+      "regulation": "21 CFR 820.20(b)",
+      "status": "PRESENT",
+      "evidence": "CSP Tech: Performs all manual cleaning steps ... CSP Supervisor: Reviews completed Cleaning Logs each shift ... Biomedical Engineering (BME): Performs monthly verification ... QA Manager: Approves this SOP and all revisions.",
+      "recommendation": null
+    },
+    {
+      "id": "U04",
+      "item": "References",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "Regulatory - 21 CFR Part 820.70(e) ... Standards - AAMI TIR30:2011 ... ISO 15883-1:2006 ... AAMI ST79:2017 ... Internal Documents - SOP-CLEAN-MAK-010 ... IFU-MAK-INST-001 ... Cleaning Validation Report: CVR-MAK-033-A",
+      "recommendation": null
+    },
+    {
+      "id": "U05",
+      "item": "Definitions / Abbreviations",
+      "regulation": "21 CFR 820.3",
+      "status": "PRESENT",
+      "evidence": "5. DEFINITIONS AND ABBREVIATIONS: A0 Value, AAMI, BME, CSP, IFU, ISO, NCR, PPE, QA, RO, SOP, WD — all defined.",
+      "recommendation": null
+    },
+    {
+      "id": "U06",
+      "item": "Materials and Equipment List",
+      "regulation": "21 CFR 820.70(g)",
+      "status": "INCOMPLETE",
+      "evidence": "Ultrasonic cleaner (if available): Branson 5800, Unit US-02 ... RO water rinse station ... pH test strips (range 4–10) ... Verify temperature with the calibrated digital thermometer (if available)",
+      "recommendation": "Remove conditional 'if available' qualifiers for equipment that affects cleaning outcome in a validated Class III process; specify whether the ultrasonic cleaner and calibrated thermometer are required or optional, and if optional define the compliant alternative. For Class III, equipment used in validated cleaning should be unambiguously enumerated and calibration mandated."
+    },
+    {
+      "id": "U07",
+      "item": "Safety Precautions / PPE Requirements",
+      "regulation": "21 CFR 820.70(e)",
+      "status": "PRESENT",
+      "evidence": "7.1 Required PPE — Decontamination Zone: Heavy-duty butyl rubber gloves ... Fluid-resistant gown ... Full face shield ... 7.3 Chemical Hazards: Enzymatic detergent (Prolystica) is an irritant ... 7.4 Sharps Safety: OrthoNav bone cutting burrs have sharp cutting edges.",
+      "recommendation": null
+    },
+    {
+      "id": "U08",
+      "item": "Step-by-Step Procedure",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "STEP 1 — Point-of-Use Pre-Treatment ... STEP 2 — Receive and Sort ... STEP 3 — Manual Pre-Clean ... STEP 4 — Automated Washer-Disinfector Cycle ... numbered sub-steps using action verbs (remove, submerge, scrub, flush, rinse, verify, load, run, record).",
+      "recommendation": null
+    },
+    {
+      "id": "U09",
+      "item": "Documentation / Forms / Records",
+      "regulation": "21 CFR 820.180",
+      "status": "PRESENT",
+      "evidence": "Form CS-CL-033 Instrument Cleaning Log — completed for every cleaning event ... Retained per 21 CFR 820.180 (device useful life + 2 years). WD-03 Cycle Printout ... NCR (Form QC-NCR-001) ... Cleaning Validation Report CVR-MAK-033-A.",
+      "recommendation": null
+    },
+    {
+      "id": "U10",
+      "item": "Revision History Table",
+      "regulation": "21 CFR 820.40(b)",
+      "status": "MISSING",
+      "evidence": "NOTE: Revision history not yet established (initial release).",
+      "recommendation": "Add a revision history table even for the initial release, with a Rev A row documenting version (A), effective date (2025-01-15), author, and change summary ('Initial release'). 21 CFR 820.40(b) requires change identification/approval records; for a Class III device the absence of any revision history table is a critical document-control deficiency."
+    },
+    {
+      "id": "U11",
+      "item": "Approval Signatures Block",
+      "regulation": "21 CFR 820.40(a)",
+      "status": "PRESENT",
+      "evidence": "Prepared by: _____ N. Kowalski, CSP Supervisor; Reviewed by: _____ R. Nguyen, Regulatory Affairs Specialist; Approved by: _____ T. Okafor, VP Quality Assurance — each with signature and date lines.",
+      "recommendation": null
+    },
+    {
+      "id": "CL01",
+      "item": "Cleaning Agent Specifications",
+      "regulation": "21 CFR 820.70(e)",
+      "status": "PRESENT",
+      "evidence": "Enzymatic detergent: Prolystica 2X Concentrate (diluted 1:64 in RO water, 45–55 °C) ... Soak for minimum 10 minutes ... Wash: Prolystica 1:200, 55 °C, 5 min — concentrations, temperatures, and contact times specified.",
+      "recommendation": null
+    },
+    {
+      "id": "CL02",
+      "item": "Rinse / Residue Verification",
+      "regulation": "21 CFR 820.70(e)",
+      "status": "PRESENT",
+      "evidence": "3.5 Rinse all instruments under flowing RO water (minimum 1 minute per instrument; minimum 3 complete rinse passes). 3.6 Verify no visible soil remains ... 3.1 Verify solution pH is 6.0–8.0 ... pH test strips (range 4–10) ... STEP 5 Post-Wash Visual Inspection for residual soil, discoloration, or water spots.",
+      "recommendation": null
+    },
+    {
+      "id": "CL03",
+      "item": "Non-Conformance Reporting Procedure",
+      "regulation": "21 CFR 820.90",
+      "status": "PRESENT",
+      "evidence": "Instruments failing Step 5.1 inspection are tagged 'REJECT — DO NOT STERILIZE' ... QC NCR is initiated per SOP-QC-NCR-001 for any rejected instrument. ... If cycle fails to meet parameters, instruments are NOT clean; repeat from Step 3 and initiate WD deviation log.",
+      "recommendation": null
+    },
+    {
+      "id": "CL04",
+      "item": "Cleaning Frequency / Schedule",
+      "regulation": "21 CFR 820.70(f)",
+      "status": "PRESENT",
+      "evidence": "CLEANING FREQUENCY SCHEDULE: After each surgical case — Full cleaning per this SOP (Steps 1–8); After repair or modification — Full cleaning ...; Before any loaner set is accepted — Full cleaning regardless of supplier-provided cleaning status.",
+      "recommendation": null
+    }
+  ]
+}

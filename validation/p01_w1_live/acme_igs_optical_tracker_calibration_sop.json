@@ -1,0 +1,126 @@
+{
+  "overall_status": "READY FOR QA REVIEW",
+  "overall_rationale": "This is a well-constructed Class II calibration SOP. All 11 universal checklist items are adequately addressed, and all 4 calibration-specific items are present with strong detail on intervals, NIST traceability, out-of-calibration response, and label requirements. The document demonstrates clear compliance with 21 CFR 820.72, 820.40, 820.20(b), and 820.180. Minor enhancements are noted (e.g., explicit calibration-interval rationale could be slightly strengthened), but no finding rises to INCOMPLETE/MISSING. The SOP is ready for formal QA review.",
+  "findings": [
+    {
+      "id": "U01",
+      "item": "Purpose Statement",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This procedure establishes the calibration requirements for the Acme Surgical Navigation System 2.0 Optical Tracking Camera (OTC) ... Calibration ensures positional accuracy meets the ≤1.0 mm root mean square (RMS) spatial error specification required for safe navigated surgical guidance.",
+      "recommendation": null
+    },
+    {
+      "id": "U02",
+      "item": "Scope",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This SOP applies to all Acme Surgical Navigation System 2.0 Optical Tracking Cameras (model NAV-OTC-200 series) ... It covers initial calibration on commissioning, periodic recalibration, and recalibration after any repair ... This SOP does not apply to: Acme Surgical Navigation System 1.x legacy cameras ... Fluoroscopic C-arm calibration ... Software-only navigation upgrades",
+      "recommendation": null
+    },
+    {
+      "id": "U03",
+      "item": "Responsibilities",
+      "regulation": "21 CFR 820.20(b)",
+      "status": "PRESENT",
+      "evidence": "Biomedical Engineer (BME): Performs all calibration steps ... Completes and signs the Calibration Record ... BME Supervisor: Reviews and countersigns Calibration Records. Approves out-of-calibration disposition ... QA Manager: Approves this SOP and all revisions.",
+      "recommendation": null
+    },
+    {
+      "id": "U04",
+      "item": "References",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "Regulatory: 21 CFR Part 820.72 ... Standards: ANSI/NCSL Z540-1-1994 ... ISO 10360-2:2009 ... ASTM F2554-10 ... Internal Documents: SOP-CAL-003 ... SOP-QC-NCR-001 ... SOP-QA-CAPA-007 ...",
+      "recommendation": null
+    },
+    {
+      "id": "U05",
+      "item": "Definitions / Abbreviations",
+      "regulation": "21 CFR 820.3",
+      "status": "PRESENT",
+      "evidence": "AUC Accuracy Under Calibration ... BME Biomedical Engineer ... IGS Image-Guided Surgery ... NIST National Institute of Standards and Technology ... OTC Optical Tracking Camera ... RMS Root Mean Square ... TRE Target Registration Error",
+      "recommendation": null
+    },
+    {
+      "id": "U06",
+      "item": "Materials and Equipment List",
+      "regulation": "21 CFR 820.70(g)",
+      "status": "PRESENT",
+      "evidence": "6.1 Calibration Reference Standards ... NavCalibration Reference Frame Kit (Part No. NAV-REF-KIT-001) ... Certified dimensional reference bar, 300 mm ... Calibrated steel reference sphere ... 6.2 Test and Measurement Equipment ... Digital thermometer/hygrometer ... Spirit level ... 6.3 Documentation and Supplies",
+      "recommendation": null
+    },
+    {
+      "id": "U07",
+      "item": "Safety Precautions / PPE Requirements",
+      "regulation": "21 CFR 820.70(e)",
+      "status": "PRESENT",
+      "evidence": "7.1 Required PPE - ESD wrist strap when handling electronic optical tracking components - Powder-free nitrile gloves ... 7.2 Infrared (IR) Safety - The OTC emits Class 1M infrared radiation. Do not view the IR illuminators directly with optical instruments",
+      "recommendation": null
+    },
+    {
+      "id": "U08",
+      "item": "Step-by-Step Procedure",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "STEP 1 — Pre-Calibration Environmental Check ... STEP 4 — Volumetric Accuracy Measurement ... 4.1 Launch NavCalibrate v3.1 ... 4.2 Mount the NavCalibration Reference Frame Kit ... STEP 7 — Disposition ... STEP 8 — Documentation and Filing",
+      "recommendation": null
+    },
+    {
+      "id": "U09",
+      "item": "Documentation / Forms / Records",
+      "regulation": "21 CFR 820.180",
+      "status": "PRESENT",
+      "evidence": "Form CAL-IGS-018 Calibration Record ... Retain Calibration Records per 21 CFR 820.180 (minimum device useful life + 2 years, not less than 5 years). NavCalibrate PDF Certificate ... Retained minimum 5 years.",
+      "recommendation": null
+    },
+    {
+      "id": "U10",
+      "item": "Revision History Table",
+      "regulation": "21 CFR 820.40(b)",
+      "status": "PRESENT",
+      "evidence": "Rev A 2022-04-15 D. Park, BME Initial release ... Rev B 2024-09-01 A. Osei, BME Supv Added reference sphere verification (Step 5); updated NIST traceability requirements ... per CAR-2024-019",
+      "recommendation": null
+    },
+    {
+      "id": "U11",
+      "item": "Approval Signatures Block",
+      "regulation": "21 CFR 820.40(a)",
+      "status": "PRESENT",
+      "evidence": "Prepared by: ___ A. Osei, BME Supervisor; Reviewed by: ___ C. Martinez, Regulatory Affairs; Approved by: ___ P. Singh, Director of Quality Assurance",
+      "recommendation": null
+    },
+    {
+      "id": "C01",
+      "item": "Calibration Interval Justification",
+      "regulation": "21 CFR 820.72(a)",
+      "status": "PRESENT",
+      "evidence": "recalibration interval: 12 months ... Record next calibration due date (12 months from today) ... It covers initial calibration on commissioning, periodic recalibration, and recalibration after any repair or optical component replacement.",
+      "recommendation": "Although the 12-month interval and trigger events are clearly stated, consider adding a brief explicit rationale (e.g., manufacturer recommendation or drift-history basis) for the chosen frequency to fully satisfy the 820.72(a) requirement that calibration intervals be established and justified."
+    },
+    {
+      "id": "C02",
+      "item": "NIST Traceability Statement",
+      "regulation": "21 CFR 820.72(b)",
+      "status": "PRESENT",
+      "evidence": "all must carry current NIST-traceable calibration certificates ... Traceable to NIST via calibration certificate on file ... Confirm all calibration reference standards (Section 6.1) have current, valid NIST-traceable calibration certificates.",
+      "recommendation": null
+    },
+    {
+      "id": "C03",
+      "item": "Out-of-Calibration Response Procedure",
+      "regulation": "21 CFR 820.72(a)",
+      "status": "PRESENT",
+      "evidence": "7.2 If ANY criterion fails: Mark Form CAL-IGS-018 as FAIL. Remove the OTC from service immediately; affix red \"OUT OF SERVICE — DO NOT USE\" label. Notify BME Supervisor within 1 hour. Initiate NCR per SOP-QC-NCR-001. Assess impact: identify all procedures performed since the last passing calibration",
+      "recommendation": null
+    },
+    {
+      "id": "C04",
+      "item": "Calibration Label Requirements",
+      "regulation": "21 CFR 820.72(b)",
+      "status": "PRESENT",
+      "evidence": "9.4 Calibration Label Specification Label must include: \"CALIBRATED\" in bold ... OTC Serial Number; Calibration date (MM/DD/YYYY); Next calibration due date; Calibrated by (initials). Labels are green with black print ... Affix calibration label (Section 9.4) to OTC housing.",
+      "recommendation": null
+    }
+  ]
+}

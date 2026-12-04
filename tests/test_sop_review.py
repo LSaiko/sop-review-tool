@@ -272,12 +272,15 @@ def _run_main(monkeypatch, *argv):
     sr.main()
 
 
-def test_main_without_api_key_exits(monkeypatch):
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+def test_main_without_credentials_exits(monkeypatch, capsys):
+    def no_creds(*a, **k):
+        raise anthropic.AnthropicError("Could not resolve authentication method")
+    monkeypatch.setattr(sr.anthropic, "Anthropic", no_creds)
     with pytest.raises(SystemExit) as e:
         _run_main(monkeypatch, "--file", str(ROOT / "sample_sop.txt"),
                   "--sop-type", "cleaning", "--device-class", "II")
     assert e.value.code == 1
+    assert "ant auth login" in capsys.readouterr().err
 
 
 def test_main_end_to_end(monkeypatch, tmp_path, fake_claude):
@@ -309,7 +312,6 @@ def test_main_bad_claude_output_exits(monkeypatch, tmp_path, fake_claude):
 
 def test_no_hardcoded_api_key_in_source():
     src = (ROOT / "sop_review.py").read_text(encoding="utf-8")
-    assert 'os.getenv("ANTHROPIC_API_KEY")' in src
     # The only sk-ant string allowed is the placeholder in the help message.
     assert src.count("sk-ant-") == src.count("sk-ant-...")
 

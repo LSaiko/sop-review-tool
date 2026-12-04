@@ -419,7 +419,8 @@ def call_claude(
     cfg = load_config()
     model = model or cfg["default_model"]
     forced = cfg["models"].get(model, {}).get("forced_tool_choice", True)
-    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from env
+    # Credentials: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
+    client = anthropic.Anthropic()
 
     tool = {
         "name": TOOL_NAME,
@@ -868,15 +869,6 @@ def main() -> None:
     """Main entry point — orchestrates file reading, API call, and PDF generation."""
     args = parse_args()
 
-    api_key = os.getenv("ANTHROPIC_API_KEY")
-    if not api_key:
-        print(
-            "ERROR: ANTHROPIC_API_KEY environment variable is not set.\n"
-            "Set it with: export ANTHROPIC_API_KEY='sk-ant-...'",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-
     print(f"[1/4] Reading SOP file: {args.file}")
     try:
         sop_text = read_sop_file(args.file)
@@ -895,7 +887,11 @@ def main() -> None:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(1)
     except Exception as exc:
-        print(f"ERROR: Claude API call failed — {exc}", file=sys.stderr)
+        print(
+            f"ERROR: Claude API call failed — {exc}\n"
+            "Credentials: set ANTHROPIC_API_KEY (e.g. 'sk-ant-...') or run `ant auth login`.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     u = meta["usage"]

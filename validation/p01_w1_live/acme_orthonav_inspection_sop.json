@@ -1,0 +1,126 @@
+{
+  "overall_status": "READY FOR QA REVIEW",
+  "overall_rationale": "This is a well-constructed incoming inspection SOP for a Class III device that addresses all 15 checklist items with substantive detail. All structural elements (purpose, scope, responsibilities, references, definitions, materials/equipment, safety/PPE, numbered procedure, records, revision history, approvals) are present and complete. The inspection-specific elements are robust: quantitative acceptance criteria are tied to a controlled Component Acceptance Criteria document and drawing tolerances, the sampling plan cites ANSI/ASQ Z1.4 with specific AQL and inspection levels, inspection equipment is enumerated with calibration linkage per SOP-CAL-003, and disposition authority is clearly assigned to the QC Engineer. Given Class III scrutiny, two minor observations are noted (acceptance criteria rely partly on an external referenced document rather than being fully reproduced in-line, and the CMM calibration due date is deferred to a schedule rather than stated), but these are acceptable controlled-document practices and do not rise to deficiencies. The SOP is suitable to proceed to QA review.",
+  "findings": [
+    {
+      "id": "U01",
+      "item": "Purpose Statement (21 CFR 820.40): 1-2 sentences, specific to process",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This procedure defines the incoming inspection requirements for OrthoNav RIO Robotic Intelligent Orthopaedic (RIO) robotic arm subassembly components received from contract manufacturers, to verify dimensional conformance, surface integrity, and labeling accuracy prior to acceptance into inventory...",
+      "recommendation": null
+    },
+    {
+      "id": "U02",
+      "item": "Scope (21 CFR 820.40): What processes, equipment, and personnel are covered",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "This SOP applies to all incoming lots of the following OrthoNav RIO subassembly components... It covers activities performed in Receiving Inspection Area RI-02, Building 3, by QC Inspection Technicians and QC Engineers... This SOP does not apply to software-only components or to field service replacement parts (see SOP-QC-ONV-055).",
+      "recommendation": null
+    },
+    {
+      "id": "U03",
+      "item": "Responsibilities (21 CFR 820.20(b)): Who performs, who reviews, who approves",
+      "regulation": "21 CFR 820.20(b)",
+      "status": "PRESENT",
+      "evidence": "QC Inspection Technician: Performs all receiving inspection steps... QC Engineer: Reviews and approves completed Incoming Inspection Records... QA Manager: Approves this SOP and all revisions... Receiving / Materials Management: Quarantines incoming lots...",
+      "recommendation": null
+    },
+    {
+      "id": "U04",
+      "item": "References (21 CFR 820.40): Regulatory, standards, and related documents cited",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "Regulatory: 21 CFR Part 820, Subpart E... Standards: ANSI/ASQ Z1.4-2008... ISO 13485:2016... ASME B46.1-2019... Internal Documents: SOP-QC-NCR-001... CAC-MAK-042, Rev. C",
+      "recommendation": null
+    },
+    {
+      "id": "U05",
+      "item": "Definitions / Abbreviations (21 CFR 820.3): Key terms and acronyms defined",
+      "regulation": "21 CFR 820.3",
+      "status": "PRESENT",
+      "evidence": "AQL Acceptable Quality Level...; CMM Coordinate Measuring Machine; CoC Certificate of Conformance...; DHR Device History Record; GD&T Geometric Dimensioning and Tolerancing; IIR Incoming Inspection Record; NCR Non-Conformance Report; PPE Personal Protective Equipment",
+      "recommendation": null
+    },
+    {
+      "id": "U06",
+      "item": "Materials and Equipment List (21 CFR 820.70(g)): All materials, reagents, and equipment enumerated",
+      "regulation": "21 CFR 820.70(g)",
+      "status": "PRESENT",
+      "evidence": "6.1 Measurement and Test Equipment... Brown & Sharpe Global Classic CMM, serial no. BSG-1142... Mitutoyo surface roughness tester SJ-210 (Cal. Tag: MIT-0088)... 6.3 Consumables and Supplies: Cleanroom-grade lint-free wipes; Nitrile gloves, powder-free; Isopropyl alcohol (70% IPA, USP Grade)",
+      "recommendation": null
+    },
+    {
+      "id": "U07",
+      "item": "Safety Precautions / PPE Requirements (21 CFR 820.70(e)): Hazards identified, appropriate PPE specified",
+      "regulation": "21 CFR 820.70(e)",
+      "status": "PRESENT",
+      "evidence": "7.1 Required PPE: Powder-free nitrile gloves (mandatory...); Safety glasses when handling components with sharp edges...; Steel-toed shoes... 7.3 Chemical Hazards: IPA used for surface prep is flammable. Keep away from ignition sources. SDS for IPA is posted...",
+      "recommendation": null
+    },
+    {
+      "id": "U08",
+      "item": "Step-by-Step Procedure (21 CFR 820.40): Numbered steps using action-verb format",
+      "regulation": "21 CFR 820.40",
+      "status": "PRESENT",
+      "evidence": "STEP 1 - Receiving and Quarantine Verification... STEP 3 - Sample Selection... 3.1 Determine lot size (N)... 3.3 Select samples using systematic random sampling... STEP 5 - Dimensional Inspection (CMM)... 5.3 Measure all features designated as 'Critical'",
+      "recommendation": null
+    },
+    {
+      "id": "U09",
+      "item": "Documentation / Forms / Records (21 CFR 820.180): Forms to complete and records to retain specified",
+      "regulation": "21 CFR 820.180",
+      "status": "PRESENT",
+      "evidence": "Form QC-IIR-042 Incoming Inspection Record... retained in DHR per 21 CFR 820.180. Minimum retention: device useful life + 2 years. CMM Data Files... Retained for minimum 5 years. CoC and Packing Slip... Originals retained with IIR Form QC-IIR-042.",
+      "recommendation": null
+    },
+    {
+      "id": "U10",
+      "item": "Revision History Table (21 CFR 820.40(b)): Version, date, author, and change summary tracked",
+      "regulation": "21 CFR 820.40(b)",
+      "status": "PRESENT",
+      "evidence": "Rev Date Author Change Summary -- A 2021-09-10 J. Patterson, QCE Initial release; B 2022-11-30 M. Torres, QCE Added FTS functional check...; C 2024-06-01 S. Kim, QC Mgr Updated CMM program reference to Rev_C; added MK-EFC-310 to scope",
+      "recommendation": null
+    },
+    {
+      "id": "U11",
+      "item": "Approval Signatures Block (21 CFR 820.40(a)): Signature lines for author, reviewer, and approver",
+      "regulation": "21 CFR 820.40(a)",
+      "status": "PRESENT",
+      "evidence": "Prepared by: ___ S. Kim, QC Manager; Reviewed by: ___ R. Nguyen, Regulatory Affairs Specialist; Approved by: ___ T. Okafor, VP Quality Assurance (each with Date lines)",
+      "recommendation": null
+    },
+    {
+      "id": "I01",
+      "item": "Acceptance Criteria (21 CFR 820.80(d)): Quantitative pass/fail criteria for each inspection attribute",
+      "regulation": "21 CFR 820.80(d)",
+      "status": "PRESENT",
+      "evidence": "Scratches, gouges, or dents exceeding allowable limits (>0.1 mm depth on product-contact surfaces = reject)... (Ra <= 0.8 um on product-contact surfaces)... Any single Critical feature outside tolerance = automatic lot reject... Verify sensor output... reads within +/-1.5% of applied load.",
+      "recommendation": "Consider reproducing or appending the key quantitative acceptance values from CAC-MAK-042, Rev. C directly in or with the SOP (or confirming the referenced document is version-locked to this revision) so Class III inspectors are not reliant on an external document for the full visual criteria set."
+    },
+    {
+      "id": "I02",
+      "item": "Sampling Plan Reference (21 CFR 820.80(c)): AQL level, sampling standard cited",
+      "regulation": "21 CFR 820.80(c)",
+      "status": "PRESENT",
+      "evidence": "Using ANSI/ASQ Z1.4, Inspection Level II, AQL 1.0 for critical dimensions and AQL 4.0 for visual/cosmetic attributes: Look up the appropriate sample size code letter for lot size N. Record the sample size (n) on Form QC-IIR-042.",
+      "recommendation": null
+    },
+    {
+      "id": "I03",
+      "item": "Inspection Equipment / Gauges (21 CFR 820.72): Measurement instruments and calibration requirements",
+      "regulation": "21 CFR 820.72",
+      "status": "PRESENT",
+      "evidence": "Measurement and Test Equipment (all must have current calibration sticker per SOP-CAL-003; do NOT use equipment with expired calibration)... Brown & Sharpe Global Classic CMM, serial no. BSG-1142... 5.1 ... Confirm CMM BSG-1142 calibration sticker is current before use.",
+      "recommendation": null
+    },
+    {
+      "id": "I04",
+      "item": "Disposition Authority (21 CFR 820.80(a)): Who is authorized to accept or reject product",
+      "regulation": "21 CFR 820.80(a)",
+      "status": "PRESENT",
+      "evidence": "QC Engineer: Makes final accept/reject disposition for borderline lots... 7.2 QC Engineer signs Form QC-IIR-042 to authorize release... 7.4 QC Engineer reviews and countersigns Form QC-IIR-042 for every lot regardless of disposition.",
+      "recommendation": null
+    }
+  ]
+}
