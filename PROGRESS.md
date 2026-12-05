@@ -138,3 +138,26 @@
 
 **Draft resume bullet** (metrics pending; fill only from real runs)
 - Built a regression-gated CI evaluation for an LLM-based FDA SOP reviewer: human-labelled golden set (60 SOPs), bootstrap CIs, Cohen's κ, cost/latency telemetry, and a GitHub Actions gate (schema-valid ≥ 99%, ≤ 5% macro-F1 drop). [Macro-F1 / $/SOP comparison across Opus/Sonnet/Haiku: TBD after labelling.]
+
+## 2026-12-04 — P01 closeout S1: tool_choice fixes, schema re-check, concurrency, labelling CLI
+
+**Shipped** (branch `p01/closeout-build`, off `main` at 55ea06d)
+- W4 (`p01/w4-ci-gate`) was already merged as PR #6 before this session; its checks (pytest 3.10–3.13, eval) and the main push run passed. No new W4 PR was opened.
+- **tool_choice:** the Anthropic docs reference (checked 2026-12-04) says forced `tool_choice` (`tool`/`any`) returns a 400 on `claude-opus-5-5` and `claude-sonnet-5-5`, and that `claude-opus-4-8`, `claude-sonnet-4-6` and `claude-haiku-5-5` accept it. `eval/config.yaml` already matched, so no flag changed. New tests: one per configured model checks the flag against the docs list and checks the request shape (`tool` choice without `strict`, or `auto` + `strict: true`). `tests/revalidate.py --live-probe` sends one forced-tool_choice request per configured model (max_tokens 64) and prints accept/reject next to the config flag; exit 1 on any mismatch.
+- **Schema re-check:** `tests/recheck_saved_reviews.py` validates every saved review JSON in `validation/` and `tests/w1_live/` against `schemas.Review`, using the checklist of the SOP type taken from the file name. It is read-only.
+- **Concurrency:** `eval/run_eval.py --max-concurrency N` (default 4) for non-batch runs. Output lines keep input order. On 429 / 529 overloaded responses it retries after 5, 15 and 45 s, on top of the SDK's own retries. Other errors are recorded and not retried.
+- **Labelling CLI:** `eval/golden/label_cli.py --rater <initials>` writes `eval/golden/labels/rater1.csv` in the template format (rater column = initials, as `validate_labels.py` and `score.py` expect). Covers the pager, item description + guide rule, P/I/M/U/D/B/S/V/Q, save after every answer, resume, progress and time estimate, and automatic `--inherit` after the base SOPs. It never shows model output or manifest statuses, and on seeded rows the status appears only after you answer. README "Labelling" section added.
+
+**Metrics**
+- Offline suite: 119 passed, coverage 98% (label_cli 98%, run_eval 99%), gate ≥ 90%.
+- Schema re-check: 11/11 saved JSON reviews valid (5 in `validation/p01_w1_live/`, 6 in `tests/w1_live/` incl. cache_probe). 0 failures. The 4 `validation/*_review_output.md` reports hold no JSON, so they were not checked.
+- Live probe: not measured. It needs your key.
+- Concurrency speed-up: not measured. Model metrics (F1, κ, $/SOP): not measured.
+
+**Open issues**
+- Variant file names (`<parent>__delet_C04`) name the edited item. The CLI hides the suffix, but the file on disk still has it.
+- Agreement with the manifest on a seeded row is stored as a note (`; <initials> agrees`), because `validate_labels.py` doesn't allow a human status on manifest rows.
+- 860 human labels and `eval/baseline.json` are still missing.
+
+**Next step**
+- Run `python tests/revalidate.py --live-probe` once with your key. Label with `label_cli.py`, then follow the W4 next step (run_eval → score → costs → compare, commit the baseline).

@@ -328,11 +328,34 @@ will be filled from a real run, not estimated.
 
 ```bash
 python eval/run_eval.py --set smoke                       # or --set full --use-batch [--model ID]
+                                                          # non-batch: --max-concurrency N (default 4; retries 429/529)
 python eval/score.py eval/runs/<dir>                      # needs human labels
 python eval/costs.py eval/runs/<dir>                      # $/SOP, p50/p95 latency, cache hits -> eval/telemetry.csv
 python eval/gate.py  eval/runs/<dir> --set smoke          # exit 1 = gate failed
 python eval/compare.py eval/runs/<A> eval/runs/<B>        # paired bootstrap, B - A
 ```
+
+**Labelling (human rater)**
+
+```bash
+python eval/golden/label_cli.py --rater <your initials>   # writes eval/golden/labels/rater1.csv
+```
+
+- Read [`eval/golden/LABELING_GUIDE.md`](eval/golden/LABELING_GUIDE.md) first. The tool shows one
+  SOP at a time in a pager (`q` closes the pager), then each checklist item with its description
+  and the guide's rule for it. It never shows model output, earlier runs or manifest statuses.
+- Keys: `P` / `I` / `M` = PRESENT / INCOMPLETE / MISSING; `U` = unsure (pick the status you lean
+  to; the less favourable one is recorded with an `UNSURE:` note); `D` = dispute a seeded row;
+  `B` back one item; `S` skip; `V` view the SOP again; `Q` save and quit.
+- Base SOPs come first. When they are all labelled, the `--inherit` step runs by itself and only
+  the variant cells that still need you are shown. Seeded rows are asked blind; the manifest
+  status appears after you answer, and a disagreement records a `DISPUTE` note (the manifest
+  status itself is kept, as `validate_labels.py` requires).
+- **Quit and resume:** every answer is saved at once, so press `Q` (or Ctrl-C) at any time.
+  Run the same command again to continue at the first unanswered cell; the header shows
+  progress and the estimated time left. Skipped cells come back on the next run.
+- Finish with `python eval/golden/validate_labels.py eval/golden/labels/rater1.csv` (0 errors,
+  0 blanks).
 
 **Gate rule** (`.github/workflows/eval.yml`): on PRs touching `sop_review.py`, `schemas.py`,
 `eval/config.yaml` or `eval/*.py`, the smoke set runs; weekly (Mon 06:00 UTC) and on manual

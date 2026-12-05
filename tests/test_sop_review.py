@@ -399,3 +399,62 @@ def test_part11_cli_verify(monkeypatch, fake_part11):
     monkeypatch.setattr(sys, "argv", ["part11.py", "verify", "--signature-id", "s1"])
     part11.main()
     assert fake_part11 == [("GET", "/verify-signature/s1", None, None)]
+
+
+# --- forced tool_choice per configured model (P01 closeout S1) -----------------------------
+# Models whose docs say forced tool_choice {type: tool|any} returns a 400 (claude-api docs
+# reference, checked 2026-12-04). Every other configured model accepts it.
+REJECTS_FORCED = {"claude-opus-5-5", "claude-sonnet-5-5"}
+_CFG_MODELS = sorted(sr.load_config()["models"])
+
+
+@pytest.mark.parametrize("model", _CFG_MODELS)
+def test_config_flag_matches_docs(model):
+    flag = sr.load_config()["models"][model]["forced_tool_choice"]
+    assert flag is (model not in REJECTS_FORCED)
+
+
+@pytest.mark.parametrize("model", _CFG_MODELS)
+def test_request_shape_per_model(model):
+    req = sr.build_request("SOP text", "cleaning", "II", model)
+    tool = req["tools"][0]
+    assert req["model"] == model and tool["name"] == sr.TOOL_NAME
+    if model in REJECTS_FORCED:
+        assert req["tool_choice"] == {"type": "auto"} and tool["strict"] is True
+    else:
+        assert req["tool_choice"] == {"type": "tool", "name": sr.TOOL_NAME}
+        assert "strict" not in tool
+
+
+def test_live_probe_reports_accept_reject(capsys):
+    import httpx
+    sys.path.insert(0, str(Path(__file__).parent))
+    import revalidate
+
+    class Msgs:
+        def create(self, model, **kw):
+            assert kw["tool_choice"] == {"type": "tool", "name": "ping"} and kw["max_tokens"] <= 64
+            if model in REJECTS_FORCED:
+                resp = httpx.Response(400, request=httpx.Request("POST", "https://x"))
+                raise anthropic.BadRequestError("tool_choice: type tool not supported", response=resp, body=None)
+            if model == "claude-sonnet-4-6":
+                raise anthropic.APIConnectionError(request=httpx.Request("POST", "https://x"))
+            return object()
+    client = SimpleNamespace(messages=Msgs())
+    assert revalidate.live_probe(client) == 1  # the connection error counts as a mismatch
+    out = capsys.readouterr().out
+    assert "claude-opus-5-5" in out and "reject" in out and out.count("MISMATCH") == 1
+    assert revalidate.probe_forced_tool_choice(client, "claude-haiku-5-5") == "accept"
+
+
+def test_recheck_saved_reviews(tmp_path, capsys):
+    sys.path.insert(0, str(Path(__file__).parent))
+    import recheck_saved_reviews as rc
+    good = json.loads((Path(__file__).parent / "w1_live" / "sample_sop.json").read_text(encoding="utf-8"))
+    (tmp_path / "sample_sop.json").write_text(json.dumps(good), encoding="utf-8")
+    bad = dict(good, findings=good["findings"] + [dict(good["findings"][0], id="C01")])
+    (tmp_path / "acme_orthonav_instrument_cleaning_sop.json").write_text(json.dumps(bad), encoding="utf-8")
+    (tmp_path / "mystery.json").write_text("{}", encoding="utf-8")
+    assert rc.main([str(tmp_path)]) == 1
+    out = capsys.readouterr().out
+    assert "1/3 valid, 2 failed" in out and "not in this SOP type's checklist" in out and "unknown SOP" in out

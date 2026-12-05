@@ -220,10 +220,58 @@ def test_run_sequential_records_success_and_error(monkeypatch, tmp_path):
     monkeypatch.setattr(run_eval.sop_review, "call_claude", fake)
     out = tmp_path / "r.jsonl"
     with open(out, "w") as fh:
-        run_eval.run_sequential(sops, "m", fh)
+        run_eval.run_sequential(sops, "m", fh, max_concurrency=1)
     a, b = [json.loads(x) for x in out.read_text().splitlines()]
     assert a["review"]["findings"][0]["status"] == "MISSING" and a["latency_s"] == 0.5
     assert b["review"] is None and b["error"] == "RuntimeError: api down"
+
+
+def _api_err(cls, code):
+    import httpx
+    req = httpx.Request("POST", "https://x")
+    return cls("e", response=httpx.Response(code, request=req), body=None)
+
+
+def test_run_concurrent_retries_429_and_overloaded(monkeypatch, tmp_path):
+    import threading
+    import schemas
+    sops = run_eval.sop_list("smoke")[:6]
+    lock, state = threading.Lock(), {"calls": {}, "live": 0, "peak": 0}
+
+    def fake(text, sop_type, dc, model):
+        sid = next(s["sop_id"] for s in sops if s["path"].read_text(encoding="utf-8") == text)
+        with lock:
+            n = state["calls"][sid] = state["calls"].get(sid, 0) + 1
+            state["live"] += 1
+            state["peak"] = max(state["peak"], state["live"])
+        try:
+            threading.Event().wait(0.05)  # time.sleep is patched out below
+            if sid == sops[0]["sop_id"] and n == 1:
+                raise _api_err(run_eval.anthropic.RateLimitError, 429)
+            if sid == sops[1]["sop_id"] and n <= 2:
+                raise _api_err(run_eval.anthropic.OverloadedError, 529)
+            if sid == sops[2]["sop_id"]:
+                raise _api_err(run_eval.anthropic.RateLimitError, 429)  # never recovers
+            if sid == sops[3]["sop_id"]:
+                raise _api_err(run_eval.anthropic.BadRequestError, 400)  # not retried
+            return schemas.Review.model_validate(REVIEW), {"usage": {}, "latency_s": 0.1, "attempts": 1}
+        finally:
+            with lock:
+                state["live"] -= 1
+    monkeypatch.setattr(run_eval.sop_review, "call_claude", fake)
+    monkeypatch.setattr(run_eval.time, "sleep", lambda s: None)
+    out = tmp_path / "r.jsonl"
+    with open(out, "w") as fh:
+        run_eval.run_sequential(sops, "m", fh, max_concurrency=3)
+    recs = [json.loads(x) for x in out.read_text().splitlines()]
+    assert [r["sop_id"] for r in recs] == [s["sop_id"] for s in sops]  # input order kept
+    assert recs[0]["review"] and recs[1]["review"] and recs[4]["review"]
+    assert recs[2]["error"].startswith("RateLimitError")
+    assert recs[3]["error"].startswith("BadRequestError")
+    c = state["calls"]
+    assert c[sops[0]["sop_id"]] == 2 and c[sops[1]["sop_id"]] == 3
+    assert c[sops[2]["sop_id"]] == 1 + len(run_eval.RETRY_DELAYS_S) and c[sops[3]["sop_id"]] == 1
+    assert 1 < state["peak"] <= 3
 
 
 def _msg(content):
