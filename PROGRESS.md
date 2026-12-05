@@ -150,7 +150,7 @@
 
 **Metrics**
 - Offline suite: 119 passed, coverage 98% (label_cli 98%, run_eval 99%), gate ≥ 90%.
-- Schema re-check: 11/11 saved JSON reviews valid (5 in `validation/p01_w1_live/`, 6 in `tests/w1_live/` incl. cache_probe). 0 failures. The 4 `validation/*_review_output.md` reports hold no JSON, so they were not checked.
+- Schema re-check: 11/11 saved JSON reviews valid (5 in `validation/p01_w1_live/`; 6 in `tests/w1_live/` incl. cache_probe, which is gitignored and exists only locally). 0 failures. The 4 `validation/*_review_output.md` reports hold no JSON, so they were not checked.
 - Live probe: not measured. It needs your key.
 - Concurrency speed-up: not measured. Model metrics (F1, κ, $/SOP): not measured.
 

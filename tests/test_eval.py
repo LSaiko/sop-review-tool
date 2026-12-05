@@ -226,10 +226,12 @@ def test_run_sequential_records_success_and_error(monkeypatch, tmp_path):
     assert b["review"] is None and b["error"] == "RuntimeError: api down"
 
 
-def _api_err(cls, code):
-    import httpx
-    req = httpx.Request("POST", "https://x")
-    return cls("e", response=httpx.Response(code, request=req), body=None)
+def _api_err(cls, code, msg="e"):
+    """An SDK status error without building an HTTP response (SDK 0.x uses httpx, 1.x httpx2)."""
+    err = cls.__new__(cls)
+    Exception.__init__(err, msg)
+    err.status_code, err.message = code, msg
+    return err
 
 
 def test_run_concurrent_retries_429_and_overloaded(monkeypatch, tmp_path):

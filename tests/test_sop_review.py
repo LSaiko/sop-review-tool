@@ -427,18 +427,22 @@ def test_request_shape_per_model(model):
 
 
 def test_live_probe_reports_accept_reject(capsys):
-    import httpx
     sys.path.insert(0, str(Path(__file__).parent))
     import revalidate
+
+    def err(cls, msg):
+        e = cls.__new__(cls)
+        Exception.__init__(e, msg)
+        e.message = msg
+        return e
 
     class Msgs:
         def create(self, model, **kw):
             assert kw["tool_choice"] == {"type": "tool", "name": "ping"} and kw["max_tokens"] <= 64
             if model in REJECTS_FORCED:
-                resp = httpx.Response(400, request=httpx.Request("POST", "https://x"))
-                raise anthropic.BadRequestError("tool_choice: type tool not supported", response=resp, body=None)
+                raise err(anthropic.BadRequestError, "tool_choice: type tool not supported")
             if model == "claude-sonnet-4-6":
-                raise anthropic.APIConnectionError(request=httpx.Request("POST", "https://x"))
+                raise err(anthropic.APIConnectionError, "connection refused")
             return object()
     client = SimpleNamespace(messages=Msgs())
     assert revalidate.live_probe(client) == 1  # the connection error counts as a mismatch
@@ -447,10 +451,13 @@ def test_live_probe_reports_accept_reject(capsys):
     assert revalidate.probe_forced_tool_choice(client, "claude-haiku-5-5") == "accept"
 
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
 def test_recheck_saved_reviews(tmp_path, capsys):
     sys.path.insert(0, str(Path(__file__).parent))
     import recheck_saved_reviews as rc
-    good = json.loads((Path(__file__).parent / "w1_live" / "sample_sop.json").read_text(encoding="utf-8"))
+    good = json.loads((ROOT_DIR / "validation" / "p01_w1_live" / "sample_sop.json").read_text(encoding="utf-8"))
     (tmp_path / "sample_sop.json").write_text(json.dumps(good), encoding="utf-8")
     bad = dict(good, findings=good["findings"] + [dict(good["findings"][0], id="C01")])
     (tmp_path / "acme_orthonav_instrument_cleaning_sop.json").write_text(json.dumps(bad), encoding="utf-8")
