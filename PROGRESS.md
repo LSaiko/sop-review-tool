@@ -114,3 +114,27 @@
 
 **Next step**
 - Label rater1 (+ rater2 on the smoke set) → `python eval/run_eval.py --set full --use-batch` → `python eval/score.py eval/runs/<dir>` → commit as `eval/baseline.json`. Then W4: a regression gate on `smoke.txt` using `compare.py`.
+
+## 2026-12-04 — Week 4: CI eval gate, cost telemetry, model comparison
+
+**Shipped** (branch `p01/w4-ci-gate`)
+- `.github/workflows/eval.yml`: PR → smoke set (15) when `sop_review.py`, `schemas.py`, `eval/config.yaml` or `eval/*.py` change; weekly cron (Mon 06:00 UTC) + `workflow_dispatch` (optional model input) → full set via batch. Skips with a notice when `ANTHROPIC_API_KEY` is absent. `timeout-minutes: 90`, per-ref concurrency, no push trigger. Gate table → `$GITHUB_STEP_SUMMARY`; run folder + telemetry uploaded as an artifact.
+- `eval/gate.py`: fail if schema-valid < 99% or macro-F1 < 0.95 × baseline for that set. Missing labels/baseline → F1 "NOT EVALUATED" (never a silent pass of F1).
+- `eval/costs.py`: $/SOP from usage × `eval/config.yaml` prices (× `batch_discount` 0.5 for batch runs), p50/p95 latency, cache-hit ratio; appends `eval/telemetry.csv`.
+- `eval/config.yaml`: added `batch_discount: 0.5`; prices re-checked against the pricing page today (unchanged).
+- README "Evaluation" section; validation report §3.2a makes the scored gate the acceptance criterion for model upgrades (revalidate.py drift stays a manual check).
+
+**Metrics**
+- Offline suite: 97 passed, coverage 98% (costs 100%, gate 100%).
+- **Model comparison not run.** No `ANTHROPIC_API_KEY` in this session and no human labels (`eval/golden/labels/` still holds only the template), so there are no macro-F1, κ, MISSING recall, $/SOP or latency numbers. Nothing was estimated.
+
+**Open issues**
+- Human labels remain the blocker for F1, κ, baseline and the comparison.
+- Until `ANTHROPIC_API_KEY` is added as a repo secret, `eval.yml` only posts the skip notice.
+- `eval/baseline.json` format expected by the gate: `{"smoke": {"macro_f1": x}, "full": {"macro_f1": y}}`.
+
+**Next step**
+- Label rater1 → for each of `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`: `run_eval.py --set full --use-batch --model ID`, `score.py`, `costs.py`; `compare.py` pairwise; fill the README table and recommendation; commit `eval/baseline.json`.
+
+**Draft resume bullet** (metrics pending; fill only from real runs)
+- Built a regression-gated CI evaluation for an LLM-based FDA SOP reviewer: human-labelled golden set (60 SOPs), bootstrap CIs, Cohen's κ, cost/latency telemetry, and a GitHub Actions gate (schema-valid ≥ 99%, ≤ 5% macro-F1 drop). [Macro-F1 / $/SOP comparison across Opus/Sonnet/Haiku: TBD after labelling.]

@@ -279,3 +279,88 @@ def test_main_creates_run_dir(monkeypatch, tmp_path):
     monkeypatch.setattr(run_eval, "sop_list", lambda which: [])
     d = run_eval.main(["--model", "claude-haiku-5-5"])
     assert d.name.endswith("_claude-haiku-5-5") and (d / "responses.jsonl").exists()
+
+
+# ---------------------------------------------------------------- W4: costs + gate
+import costs  # noqa: E402
+import gate  # noqa: E402
+
+CFG = {"batch_discount": 0.5, "models": {"m": {"price": {
+    "input": 2.0, "output": 10.0, "cache_write_5m": 2.5, "cache_read": 0.1}}}}
+
+
+def _run(tmp_path, recs):
+    (tmp_path / "responses.jsonl").write_text("\n".join(json.dumps(r) for r in recs) + "\n")
+    return tmp_path
+
+
+def _rec(ok=True, lat=1.0, **usage):
+    u = {"input_tokens": 0, "output_tokens": 0, "cache_creation_input_tokens": 0,
+         "cache_read_input_tokens": 0, **usage}
+    return {"model": "m", "review": {"findings": []} if ok else None, "usage": u, "latency_s": lat}
+
+
+def test_costs_hand_worked(tmp_path):
+    # 1M in ($2) + 100k out ($1) + 1M cache read ($0.10) = $3.10 over 2 SOPs
+    run = _run(tmp_path, [_rec(input_tokens=1_000_000, lat=1.0),
+                          _rec(output_tokens=100_000, cache_read_input_tokens=1_000_000, lat=3.0)])
+    c = costs.costs(run, config=CFG)
+    assert c["usd_total"] == pytest.approx(3.10)
+    assert c["usd_per_sop"] == pytest.approx(1.55)
+    assert c["latency_p50_s"] == 2.0 and c["latency_p95_s"] == pytest.approx(2.9)
+    assert c["cache_hit_ratio"] == 0.5 and c["schema_valid_rate"] == 1.0 and not c["batch"]
+
+
+def test_costs_batch_discount_and_no_latency(tmp_path):
+    r = _rec(ok=False, lat=None, input_tokens=1_000_000)
+    r["batch_elapsed_s"] = 9
+    c = costs.costs(_run(tmp_path, [r]), config=CFG)
+    assert c["batch"] and c["usd_total"] == 1.0 and c["latency_p95_s"] is None
+    assert c["schema_valid_rate"] == 0.0
+
+
+def test_costs_empty_raises(tmp_path):
+    with pytest.raises(ValueError):
+        costs.costs(_run(tmp_path, []), config=CFG)
+
+
+def test_costs_main_appends_telemetry(tmp_path, monkeypatch):
+    monkeypatch.setattr(costs.sop_review, "load_config", lambda: CFG)
+    run = _run(tmp_path, [_rec(input_tokens=10)])
+    tel = tmp_path / "t.csv"
+    costs.main([str(run)], telemetry=tel)
+    costs.main([str(run)], telemetry=tel)
+    rows = list(csv.DictReader(tel.open()))
+    assert len(rows) == 2 and (run / "costs.json").exists()
+
+
+def _gate_dir(tmp_path, valid=1.0, f1=None):
+    (tmp_path / "costs.json").write_text(json.dumps({
+        "model": "m", "n_sops": 15, "schema_valid_rate": valid, "usd_per_sop": 0.01,
+        "latency_p95_s": None}))
+    if f1 is not None:
+        m = lambda v: {"value": v, "ci95": [v - .1, v + .1]}  # noqa: E731
+        (tmp_path / "results.json").write_text(json.dumps({
+            "macro_f1": m(f1), "missing_recall": m(.9), "kappa_model_vs_human": m(.7)}))
+    base = tmp_path / "baseline.json"
+    base.write_text(json.dumps({"smoke": {"macro_f1": 0.80}}))
+    return tmp_path, base
+
+
+@pytest.mark.parametrize("valid,f1,expect", [
+    (1.0, 0.761, True),    # floor = 0.80 * 0.95 = 0.76
+    (1.0, 0.759, False),   # >5% relative drop
+    (0.98, 0.90, False),   # schema-valid < 99%
+    (0.99, None, True),    # no labels: F1 not evaluated, schema passes
+])
+def test_gate_rule(tmp_path, valid, f1, expect):
+    run, base = _gate_dir(tmp_path, valid, f1)
+    ok, md = gate.gate(run, "smoke", base)
+    assert ok is expect and "| Schema-valid rate |" in md
+
+
+def test_gate_no_baseline_for_set(tmp_path):
+    run, base = _gate_dir(tmp_path, 1.0, 0.1)
+    ok, md = gate.gate(run, "full", base)
+    assert ok and "NOT EVALUATED" in md
+    assert gate.main([str(run), "--set", "full", "--baseline", str(base)])

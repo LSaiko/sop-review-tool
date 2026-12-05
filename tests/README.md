@@ -28,6 +28,6 @@ export ANTHROPIC_API_KEY=sk-ant-...   # PowerShell: $env:ANTHROPIC_API_KEY="sk-a
 python tests/revalidate.py            # outputs JSON + PDF to tests/results/
 ```
 
-Cases that differ from the baseline are reported as **DRIFT** (informational),
+Cases that differ from the baseline are reported as **DRIFT** (informational; model-upgrade acceptance uses the scored gate in `eval/gate.py`),
 not failures — a qualified reviewer decides whether the new model's findings
 are acceptable before sign-off.

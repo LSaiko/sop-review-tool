@@ -3,6 +3,8 @@
 # forced_tool_choice: false = the model rejects tool_choice {type: "tool"} with a 400;
 # sop_review.py then uses tool_choice "auto" + strict: true instead.
 
+batch_discount: 0.5   # Message Batches API: 50% off input and output (pricing page, checked 2026-12-04)
+
 default_model: claude-opus-4-8   # validated model; changing it requires tests/revalidate.py + human sign-off
 
 models:
