@@ -11,6 +11,10 @@ Requires Anthropic credentials: ANTHROPIC_API_KEY or an `ant auth login` profile
 
 Usage:
     python tests/revalidate.py [--out results]
+    python tests/revalidate.py --live-probe
+--live-probe sends one tiny request per model in eval/config.yaml with forced tool_choice
+{type: "tool"} and reports whether the API accepts or rejects it, next to the config flag.
+Exits 1 if any model disagrees with its forced_tool_choice flag or the call fails otherwise.
 Exits 0 if every case ran and parsed; 1 if any case errored. Differences from
 the baseline are reported as DRIFT (informational), not failures — a human
 reviewer signs off on whether the new model's findings are acceptable.
@@ -26,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+import anthropic  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
 import sop_review  # noqa: E402
@@ -79,11 +84,43 @@ def cost_usd(stats: dict, price: dict) -> float:
                for k in ("input", "output", "cache_write_5m", "cache_read")) / 1e6
 
 
+def probe_forced_tool_choice(client, model: str) -> str:
+    """'accept', 'reject' (400 naming tool_choice) or 'error: ...'. ~20 input tokens, 64 out max."""
+    tool = {"name": "ping", "description": "Reply.", "input_schema": {
+        "type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"]}}
+    try:
+        client.messages.create(model=model, max_tokens=64, tools=[tool],
+                               tool_choice={"type": "tool", "name": "ping"},
+                               messages=[{"role": "user", "content": "ping"}])
+        return "accept"
+    except anthropic.BadRequestError as exc:
+        return "reject" if "tool_choice" in str(exc) else f"error: {exc}"
+    except anthropic.APIError as exc:
+        return f"error: {type(exc).__name__}: {exc}"
+
+
+def live_probe(client=None) -> int:
+    client = client or anthropic.Anthropic()  # credentials from the environment, never read here
+    bad = 0
+    for model, entry in sop_review.load_config()["models"].items():
+        got = probe_forced_tool_choice(client, model)
+        want = "accept" if entry["forced_tool_choice"] else "reject"
+        ok = got == want
+        bad += not ok
+        print(f"{model:24} forced tool_choice: {got:8} config forced_tool_choice="
+              f"{str(entry['forced_tool_choice']).lower():5} {'OK' if ok else 'MISMATCH'}")
+    return 1 if bad else 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Re-validate sop_review.py against example SOPs.")
     ap.add_argument("--out", default="results", help="Directory for JSON/PDF outputs")
+    ap.add_argument("--live-probe", action="store_true",
+                    help="one tiny forced-tool_choice request per configured model; report accept/reject")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
+    if args.live_probe:
+        sys.exit(live_probe())
 
     out_dir = (ROOT / "tests" / args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
