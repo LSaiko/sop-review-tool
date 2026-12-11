@@ -1,13 +1,13 @@
 # CLAUDE.md — sop-review-tool
 
-CLI that gives a **preliminary** 21 CFR Part 820 gap analysis of a Standard Operating Procedure (`.txt`/`.docx`/`.pdf`) with Claude and writes a colour-coded PDF. It supports, never replaces, qualified QA/RA review. This repo is also P01 of the portfolio roadmap: the scored LLM eval harness around the reviewer. See `README.md`, `overview_architecture.md`, `PROGRESS.md`, `CHANGELOG.md`.
+CLI that gives a **preliminary** 21 CFR Part 820 gap analysis of a Standard Operating Procedure (`.txt`/`.docx`/`.pdf`) with Claude and writes a colour-coded PDF. It supports, never replaces, qualified QA/RA review. This repo is also P01 of the portfolio roadmap: the scored LLM eval harness around the reviewer. See `README.md`, `overview_architecture.md`, `PROGRESS.md`, `Changelog.md`.
 
 ## Claude role
 **Runtime**: the tool calls Claude (`default_model` in `eval/config.yaml`, currently `claude-opus-4-8`) as a reviewer persona via one forced tool call (`record_sop_review`). **Maintainer**: when editing this repo, treat Claude output as unverified.
 - NEVER: use model output as a ground-truth label. Golden labels are human (`eval/golden/labels/`); only the 40 seeded rows come from the manifest.
 - NEVER: report or estimate macro-F1, kappa, MISSING recall, $/SOP or model-comparison numbers that were not produced by a real run. None exist yet (see Status).
 - NEVER: hardcode or print API keys; read them with `os.getenv("ANTHROPIC_API_KEY")` (the SDK also accepts an `ant auth login` profile).
-- NEVER: edit `CHANGELOG.md` / `PROGRESS.md` to claim results that are not in the repo.
+- NEVER: edit `Changelog.md` / `PROGRESS.md` to claim results that are not in the repo.
 - Changing `default_model` or the prompt needs `tests/revalidate.py` plus human sign-off (`validation/validation_report.md`).
 
 ## Status (verify against `PROGRESS.md` before stating)
