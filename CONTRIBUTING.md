@@ -171,7 +171,7 @@ OVERALL_COLORS = { "READY FOR QA REVIEW": ..., "NEEDS REVISION": ..., "MAJOR GAP
 
 1. Create a branch: `git checkout -b feat/add-sterilization-sop-type`
 2. Make your changes and test with a real SOP file.
-3. Update `CHANGELOG.md` under `[Unreleased]`.
+3. Update `Changelog.md` under `[Unreleased]`.
 4. Open a pull request with a clear description of what changed and why.
 
 ---

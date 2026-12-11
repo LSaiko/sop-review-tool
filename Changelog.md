@@ -85,7 +85,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   integration with QMS databases or audit logging systems.
 - **`.gitignore`** — Protects against accidental commits of generated reports,
   `.env` files (API keys), virtual environments, and `__pycache__`.
-- **`CHANGELOG.md`** (this file) — Documents version history.
+- **`Changelog.md`** (this file) — Documents version history.
 - **`CONTRIBUTING.md`** — Guide for adding new SOP types, checklist items,
   and device-class stringency notes.
 
