@@ -1,6 +1,6 @@
 """Run the reviewer over golden SOPs and cache the raw responses.
 
-Usage: python eval/run_eval.py [--set smoke|full] [--model ID] [--use-batch]
+Usage: python eval/run_eval.py [--set smoke|full] [--model ID] [--use-batch] [--max-concurrency N]
 
 Writes eval/runs/<UTC timestamp>_<model>/responses.jsonl, one line per SOP:
     {sop_id, sop_type, device_class, model, review | null, error | null, usage, latency_s, attempts}
@@ -12,6 +12,7 @@ import csv
 import json
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,6 +28,7 @@ from schemas import Review  # noqa: E402
 GOLDEN = ROOT / "eval" / "golden"
 RUNS = ROOT / "eval" / "runs"
 POLL_S = 30
+RETRY_DELAYS_S = (5, 15, 45)  # extra attempts on 429 / 529 overloaded, after the SDK's own retries
 
 
 def sop_list(which: str, golden: Path = GOLDEN) -> list[dict]:
@@ -54,17 +56,31 @@ def _record(sop: dict, model: str, review=None, error=None, usage=None, latency=
             "usage": usage, "latency_s": latency, "attempts": attempts}
 
 
-def run_sequential(sops: list[dict], model: str, out) -> None:
-    for i, sop in enumerate(sops, 1):
-        print(f"[{i}/{len(sops)}] {sop['sop_id']}", flush=True)
-        text = sop["path"].read_text(encoding="utf-8")
+def _transient(exc: Exception) -> bool:
+    return isinstance(exc, (anthropic.RateLimitError, anthropic.OverloadedError)) or (
+        isinstance(exc, anthropic.APIStatusError) and exc.status_code in (429, 529))
+
+
+def _review_one(sop: dict, model: str) -> dict:
+    text = sop["path"].read_text(encoding="utf-8")
+    for delay in (*RETRY_DELAYS_S, None):
         try:
             review, meta = sop_review.call_claude(text, sop["sop_type"], sop["device_class"], model)
-            rec = _record(sop, model, review, None, meta["usage"], meta["latency_s"], meta["attempts"])
+            return _record(sop, model, review, None, meta["usage"], meta["latency_s"], meta["attempts"])
         except Exception as exc:  # noqa: BLE001 - recorded, scored as unscored SOP
-            rec = _record(sop, model, error=f"{type(exc).__name__}: {exc}")
-        out.write(json.dumps(rec) + "\n")
-        out.flush()
+            if delay is None or not _transient(exc):
+                return _record(sop, model, error=f"{type(exc).__name__}: {exc}")
+            print(f"  {sop['sop_id']}: {type(exc).__name__}, retrying in {delay}s", flush=True)
+            time.sleep(delay)
+
+
+def run_sequential(sops: list[dict], model: str, out, max_concurrency: int = 4) -> None:
+    """Non-batch run with up to max_concurrency calls in flight. Lines keep the input order."""
+    with ThreadPoolExecutor(max_workers=max(1, max_concurrency)) as pool:
+        for i, rec in enumerate(pool.map(lambda s: _review_one(s, model), sops), 1):
+            print(f"[{i}/{len(sops)}] {rec['sop_id']}{'  ERROR' if rec['error'] else ''}", flush=True)
+            out.write(json.dumps(rec) + "\n")
+            out.flush()
 
 
 def run_batch(sops: list[dict], model: str, out, poll_s: float = POLL_S) -> None:
@@ -107,13 +123,18 @@ def main(argv: list[str] | None = None) -> Path:
     ap.add_argument("--set", choices=["smoke", "full"], default="smoke")
     ap.add_argument("--model", default=None, help="default: default_model in eval/config.yaml")
     ap.add_argument("--use-batch", action="store_true", help="Message Batches API (full runs)")
+    ap.add_argument("--max-concurrency", type=int, default=4,
+                    help="parallel calls for non-batch runs (default 4)")
     args = ap.parse_args(argv)
     model = args.model or sop_review.load_config()["default_model"]
     run_dir = RUNS / f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{model}"
     run_dir.mkdir(parents=True)
     sops = sop_list(args.set)
     with open(run_dir / "responses.jsonl", "w", encoding="utf-8") as out:
-        (run_batch if args.use_batch else run_sequential)(sops, model, out)
+        if args.use_batch:
+            run_batch(sops, model, out)
+        else:
+            run_sequential(sops, model, out, args.max_concurrency)
     print(f"Wrote {run_dir / 'responses.jsonl'}")
     return run_dir
 
